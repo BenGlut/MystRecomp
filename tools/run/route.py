@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""route.py save|load: Myst from the start, in English, every step waiting for the card number the game holds in memory.
-  save  the island, the dock, Atrus's note by the library opened and closed, a save named A in the first block of card 1
-  load  after a restart: that save loaded from the options, back where it was made
+"""route.py save|load|switch|intro|soak [minutes]: Myst from the start, in English, every step waiting for the card number the game holds in memory.
+  save    the island, the dock, Atrus's note by the library opened and closed, a save named A in the first block of card 1
+  load    after a restart: that save loaded from the options, back where it was made
+  switch  the marker switch on the dock thrown: a picture before and after
+  intro   the logos and the opening film played to the end, nothing pressed; their sound in logs/intro.wav
+  soak    after save: for 30 minutes, the save loaded, the note opened and closed, the view turned and turned back. Fails under 49
+          pictures a second over the whole run, on a sound gap or on code nobody translated
 tools/run/run.sh build-release tools/run/route.py save   (then the same with load)"""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +17,7 @@ WAY = [(365, 105, 8336), (255, 215, 2737), (140, 205, 5026), (265, 140, 6798),  
        (265, 215, 7516), (515, 150, 7902), (255, 222, NOTE_VIEW)]                     # past the tower, up to the library path
 LOAD_GAME, SAVE_GAME, BACK = (342, 88), (336, 128), (353, 268)                        # lines of the options book
 SLOT, LETTER_A, OK = (92, 62), (158, 54), (182, 298)
+SWITCH = (365, 208)                                                                   # the lever on top of the box at the end of the dock
 
 def arrive(want, what, limit=60):
     end = time.time() + limit
@@ -21,9 +26,12 @@ def arrive(want, what, limit=60):
         frames(25)
     frames(100); settle(); say(f'{what}: card {want}'); shot(what)
 
-def start():
+def english():
     reach('menu', lambda: card() == MENU, keys='CROSS START', limit=90); frames(100)
     click(91, 45)                                                                      # ENGLISH
+
+def start():
+    english()
     end = time.time() + 120
     while card() != BOOK:                                                              # the logos and the story: CROSS passes them
         if time.time() > end: fail(f'no linking book: card {card()}')
@@ -41,9 +49,58 @@ def blocks():
         names = [d[128 * k + 10:128 * k + 31].split(b'\0')[0].decode('latin1') for k in range(1, 16) if len(d) >= 0x2000 and d[128 * k] == 0x51]
         print(f'card file {f}: saves {names}')
 
+def sound_total(): return call('audio_wav', path=f'{W}/logs/one.wav', tap=0, start=-1, count=1)['tap_total']
+
+def intro():
+    english(); a = sound_total(); t0 = time.time(); n = 0; seen = []
+    while card() != BOOK:
+        if time.time() - t0 > 300: fail(f'the opening never ends: card {card()}')
+        if card() not in seen: seen.append(card())
+        shot(f'intro{n:02d}'); n += 1; frames(250)
+    b = sound_total(); count = min(b - a, 44100 * 90)
+    r = call('audio_wav', path=f'{W}/logs/intro.wav', tap=0, start=str(b - count), count=str(count))
+    print(f'intro: cards {seen}, {time.time() - t0:.0f} s, sound {r}')
+
+def load():
+    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); click(*SLOT); arrive(NOTE_VIEW, 'loaded', limit=90)
+
+def underruns(): return call('audio_stats').get('out', {}).get('underruns') or 0
+
+def wait(want, limit=40):
+    end = time.time() + limit
+    while card() != want:
+        if time.time() > end: return False
+        frames(25)
+    frames(100); return True
+
+def soak(minutes):
+    load(); gaps = underruns(); t0 = mark = time.time(); f0 = fm = frame(); laps = 0; reloads = []; views = set()
+    while time.time() - t0 < minutes * 60:
+        click(402, 297)
+        if wait(NOTE): views.add(NOTE); frames(100); press('CROSS')
+        wait(NOTE_VIEW)
+        click(525, 170); frames(400); views.add(card()); click(20, 170); frames(400)    # the view turned, and turned back
+        if card() != NOTE_VIEW: reloads.append((laps, card())); load()
+        elif laps % 4 == 3: load()
+        laps += 1
+        if time.time() - mark >= 60:
+            say(f'lap {laps}: {(frame() - fm) / (time.time() - mark):.2f} pictures a second, card {card()}, sound gaps {underruns() - gaps}')
+            mark, fm = time.time(), frame()
+        if len(reloads) > 8: fail(f'the loop keeps losing its way: {reloads}')
+    rate = (frame() - f0) / (time.time() - t0); shot('soak-end')
+    print(f'soak: {(time.time() - t0) / 60:.1f} minutes, {laps} laps, {rate:.2f} pictures a second, sound gaps {underruns() - gaps}, views {sorted(views)}, off the path {reloads}')
+    report()
+    if rate < 49 or underruns() > gaps: fail('too slow or a sound gap')
+
 mode = sys.argv[1]
-start()
-if mode == 'save':
+if mode != 'intro': start()
+if mode == 'intro': intro()
+elif mode == 'switch':
+    for x, y, want in WAY[:2]:
+        click(x, y); arrive(want, f'view{want}')
+    before = pixels(shot('switch-before')); click(*SWITCH); frames(300); settle(); after = pixels(shot('switch-after'))
+    print(f'switch: card {card()}, picture {"unchanged" if same(before, after, 0.001) else "changed"}')
+elif mode == 'save':
     for x, y, want in WAY:
         click(x, y); arrive(want, f'view{want}')
     click(402, 297); arrive(NOTE, 'note-open')
@@ -53,11 +110,10 @@ if mode == 'save':
     point(*LETTER_A); press('CROSS', hold=12); frames(100); shot('typed')
     point(*OK); press('CROSS', hold=12); frames(900); shot('saved')
     click(*BACK); arrive(NOTE_VIEW, 'back')
-elif mode == 'load':
-    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks')
-    click(*SLOT); arrive(NOTE_VIEW, 'loaded', limit=90)
-else: fail(f'save or load, not {mode}')
-blocks()
+elif mode == 'load': load()
+elif mode == 'soak': soak(float(sys.argv[2]) if len(sys.argv) > 2 else 30)
+else: fail(f'save, load, switch, intro or soak, not {mode}')
+if mode in ('save', 'load'): blocks()
 a = call('audio_stats'); print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', a.get('out', {}).get('underruns'))
 report()
 print(f'ROUTE {mode} OK')
