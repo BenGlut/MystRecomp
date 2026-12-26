@@ -17,7 +17,7 @@ BOOK, NOTE_VIEW, NOTE = 9002, 8079, 25971     # the Myst linking book, the path 
 WAY = [(365, 105, 8336), (255, 215, 2737), (140, 205, 5026), (265, 140, 6798),        # the panel in the book, the dock, the stairs
        (265, 215, 7516), (515, 150, 7902), (255, 222, NOTE_VIEW)]                     # past the tower, up to the library path
 LOAD_GAME, SAVE_GAME, BACK = (342, 88), (336, 128), (353, 268)                        # lines of the options book
-SLOT, LETTER_A, OK = (92, 62), (158, 54), (182, 298)
+SLOT, OK = (92, 62), (180, 290)
 SWITCH = (365, 208)                                                                   # the lever on top of the box at the end of the dock
 
 def arrive(want, what, limit=60):
@@ -61,12 +61,25 @@ def start():
 def options():
     press('SELECT'); frames(300); shot('options')
 
-def blocks():
-    """The names the games gave their saves, read from card 1."""
-    for f in sorted(os.listdir(f'{W}/saves-test')):
-        d = open(f'{W}/saves-test/{f}', 'rb').read()
-        names = [d[128 * k + 10:128 * k + 31].split(b'\0')[0].decode('latin1') for k in range(1, 16) if len(d) >= 0x2000 and d[128 * k] == 0x51]
-        print(f'card file {f}: saves {names}')
+def saves():
+    """The names the games gave their saves, by card file (the program may keep its cards one folder down)."""
+    found = {}
+    for folder, _, files in os.walk(f'{W}/saves-test'):
+        for f in sorted(f for f in files if f.endswith('.mcd')):
+            d = open(os.path.join(folder, f), 'rb').read()
+            found[os.path.relpath(os.path.join(folder, f), W)] = [d[128 * k + 10:128 * k + 31].split(b'\0')[0].decode('latin1')
+                                                                  for k in range(1, 16) if len(d) >= 0x2000 and d[128 * k] == 0x51]
+    return found
+
+def blocks(): print('cards:', saves())
+
+def name_and_confirm():
+    """A letter then OK on the name screen, until a card holds the save. A key answers over part of its picture only."""
+    for spot in ((168, 62), (164, 58), (172, 66), (160, 62), (176, 60)):
+        point(*spot); press('CROSS', hold=12); frames(100); shot('typed')
+        point(*OK); press('CROSS', hold=12); frames(900)
+        if any(saves().values()): say(f'saved with the letter at {spot}'); return
+    fail('no card holds a save')
 
 def sound_total(tap=0): return call('audio_wav', path=f'{W}/logs/one.wav', tap=tap, start=-1, count=1).get('tap_total', 0)      # none yet: no answer
 
@@ -134,8 +147,7 @@ def main():
         press('CROSS'); arrive(NOTE_VIEW, 'note-closed')
         options(); click(*SAVE_GAME); frames(1800); shot('save-blocks')                   # the game looks at both cards first
         click(*SLOT); frames(300); shot('name')
-        point(*LETTER_A); press('CROSS', hold=12); frames(100); shot('typed')
-        point(*OK); press('CROSS', hold=12); frames(900); shot('saved')
+        name_and_confirm(); shot('saved')
         click(*BACK); arrive(NOTE_VIEW, 'back')
     elif mode == 'load': load()
     elif mode == 'explore': explore()
