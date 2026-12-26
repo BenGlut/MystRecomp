@@ -1,0 +1,53 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Myst"
+id = "SLES-00218"
+players = 1
+exe = "disc/SLES_002.18"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x80028128"
+text_size = "0x0006A000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Myst (Europe) (En,Fr,De,Es,It).bin"
+cue_name = "Myst (Europe) (En,Fr,De,Es,It).cue"
+boot_exe = "SLES_002.18"
+known_sizes = [658997472]
+known_md5 = [
+  "0b2076c28aef258bea37a04a24e06fd6",
+]
+known_sha1 = [
+  "921e4e36ddea48c3eb20c2e2354f5d4014ca3a50",
+]
+known_crc32 = [
+  "1c9f467b",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Myst Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "e61bdf43b1325bedf0faecbccbc41737952703d8df296ed63a70cc999c591ce1"
