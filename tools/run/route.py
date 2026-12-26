@@ -68,7 +68,7 @@ def blocks():
         names = [d[128 * k + 10:128 * k + 31].split(b'\0')[0].decode('latin1') for k in range(1, 16) if len(d) >= 0x2000 and d[128 * k] == 0x51]
         print(f'card file {f}: saves {names}')
 
-def sound_total(tap=0): return call('audio_wav', path=f'{W}/logs/one.wav', tap=tap, start=-1, count=1)['tap_total']
+def sound_total(tap=0): return call('audio_wav', path=f'{W}/logs/one.wav', tap=tap, start=-1, count=1).get('tap_total', 0)      # none yet: no answer
 
 def intro():
     """Two records of the last 90 s at most: intro.wav what the game sends out (tap 0), intro-cd.wav what it reads from the disc (tap 1)."""
@@ -79,6 +79,7 @@ def intro():
         shot(f'intro{n:02d}'); n += 1; frames(250)
     for tap, name in ((0, 'intro'), (1, 'intro-cd')):
         end = sound_total(tap); count = min(end - first[tap], 44100 * 90)
+        if count <= 0: print(f'{name}: nothing came in'); continue
         r = call('audio_wav', path=f'{W}/logs/{name}.wav', tap=tap, start=str(end - count), count=str(count))
         print(f'{name}: {r}')
     print(f'intro: cards {seen}, {time.time() - t0:.0f} s')
