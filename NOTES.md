@@ -49,3 +49,14 @@ tools/heavy_lock.sh myst-gen tools/run/generate.sh
 tools/heavy_lock.sh myst-build tools/run/build.sh
 tools/heavy_lock.sh myst-first tools/run/run.sh build-release tools/run/first_run.py
 ```
+
+The routes of `tools/run/route.py` wait on the card number in memory, so they do not depend on the machine's speed: `save` (the island,
+Atrus's note, a save), `load` (the same save after a restart), `switch`, `intro` (the opening, with its sound recorded), `explore` and
+`soak` (30 minutes). `load`, `explore` and `soak` need the card that `save` wrote.
+
+```bash
+tools/heavy_lock.sh myst-route tools/run/run.sh build-release tools/run/route.py save
+```
+
+The macOS kit, made and set up as a player gets it, is `tools/run/kit.sh` (`compile`, `pack`, `setup`).
+`tools/make_icon.py` draws the icon.

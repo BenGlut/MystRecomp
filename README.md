@@ -181,6 +181,7 @@ compiled for your computer. The launcher is [recomp-ui](https://github.com/Retro
 
 - **[psxrecomp and recomp-ui](https://github.com/RetroPortingToolKit)**: the recompiler, the runtime and the launcher.
 - **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/openbios)** of the PCSX-Redux project (MIT): the free PlayStation BIOS.
+- **[PSX-SPX](https://psx-spx.consoledev.net/)**: how the console's BIOS behaves, used to fix the black screen at start.
 
 No port or decompilation of the PlayStation version of Myst was found (searched 2026-12-26).
 

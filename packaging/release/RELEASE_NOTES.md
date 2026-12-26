@@ -8,4 +8,4 @@ Myst for the PlayStation (Europe (PAL), SLES-00218), running as a native program
 - Keyboard, controller or the computer's mouse as a PlayStation Mouse.
 
 Tested: TO CHECK (what was played, on which system).
-Not tested: the other languages, the Ages beyond the island, a real controller, a real mouse.
+Mouse and real controller: not tested. Not tested either: the other languages, the Ages beyond the island, Windows and Linux in play.
