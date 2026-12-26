@@ -101,7 +101,6 @@ The buttons of the original pad, on the keyboard:
 |:---:|:---:|---|
 | D-pad | Arrow keys | Move the hand |
 | Cross | `X` | Walk, turn, take, choose |
-| Triangle | `A` | In the options book: the language |
 | Select | Right `Shift` | The options book: load, save, sounds, transitions |
 | Start | `Enter` | Pause |
 
