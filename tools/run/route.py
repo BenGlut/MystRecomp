@@ -101,29 +101,32 @@ def soak(minutes):
     report()
     if rate < 49 or underruns() > gaps: fail('too slow or a sound gap')
 
-mode = sys.argv[1]
-if mode != 'intro': start()
-if mode == 'intro': intro()
-elif mode == 'switch':
-    for x, y, want in WAY[:2]:
-        click(x, y); arrive(want, f'view{want}')
-    before = pixels(shot('switch-before')); click(*SWITCH); frames(300); settle(); after = pixels(shot('switch-after'))
-    print(f'switch: card {card()}, picture {"unchanged" if same(before, after, 0.001) else "changed"}')
-elif mode == 'save':
-    for x, y, want in WAY:
-        click(x, y); arrive(want, f'view{want}')
-    click(402, 297); arrive(NOTE, 'note-open')
-    press('CROSS'); arrive(NOTE_VIEW, 'note-closed')
-    options(); click(*SAVE_GAME); frames(1800); shot('save-blocks')                   # the game looks at both cards first
-    click(*SLOT); frames(300); shot('name')
-    point(*LETTER_A); press('CROSS', hold=12); frames(100); shot('typed')
-    point(*OK); press('CROSS', hold=12); frames(900); shot('saved')
-    click(*BACK); arrive(NOTE_VIEW, 'back')
-elif mode == 'load': load()
-elif mode == 'explore': explore()
-elif mode == 'soak': soak(float(sys.argv[2]) if len(sys.argv) > 2 else 30)
-else: fail(f'save, load, switch, intro, explore or soak, not {mode}')
-if mode in ('save', 'load'): blocks()
-a = call('audio_stats'); print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', a.get('out', {}).get('underruns'))
-report()
-print(f'ROUTE {mode} OK')
+def main():
+    mode = sys.argv[1]
+    if mode != 'intro': start()
+    if mode == 'intro': intro()
+    elif mode == 'switch':
+        for x, y, want in WAY[:2]:
+            click(x, y); arrive(want, f'view{want}')
+        before = pixels(shot('switch-before')); click(*SWITCH); frames(300); settle(); after = pixels(shot('switch-after'))
+        print(f'switch: card {card()}, picture {"unchanged" if same(before, after, 0.001) else "changed"}')
+    elif mode == 'save':
+        for x, y, want in WAY:
+            click(x, y); arrive(want, f'view{want}')
+        click(402, 297); arrive(NOTE, 'note-open')
+        press('CROSS'); arrive(NOTE_VIEW, 'note-closed')
+        options(); click(*SAVE_GAME); frames(1800); shot('save-blocks')                   # the game looks at both cards first
+        click(*SLOT); frames(300); shot('name')
+        point(*LETTER_A); press('CROSS', hold=12); frames(100); shot('typed')
+        point(*OK); press('CROSS', hold=12); frames(900); shot('saved')
+        click(*BACK); arrive(NOTE_VIEW, 'back')
+    elif mode == 'load': load()
+    elif mode == 'explore': explore()
+    elif mode == 'soak': soak(float(sys.argv[2]) if len(sys.argv) > 2 else 30)
+    else: fail(f'save, load, switch, intro, explore or soak, not {mode}')
+    if mode in ('save', 'load'): blocks()
+    a = call('audio_stats'); print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', a.get('out', {}).get('underruns'))
+    report()
+    print(f'ROUTE {mode} OK')
+
+if __name__ == '__main__': main()
