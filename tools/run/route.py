@@ -49,17 +49,20 @@ def blocks():
         names = [d[128 * k + 10:128 * k + 31].split(b'\0')[0].decode('latin1') for k in range(1, 16) if len(d) >= 0x2000 and d[128 * k] == 0x51]
         print(f'card file {f}: saves {names}')
 
-def sound_total(): return call('audio_wav', path=f'{W}/logs/one.wav', tap=0, start=-1, count=1)['tap_total']
+def sound_total(tap=0): return call('audio_wav', path=f'{W}/logs/one.wav', tap=tap, start=-1, count=1)['tap_total']
 
 def intro():
-    english(); a = sound_total(); t0 = time.time(); n = 0; seen = []
+    """Two records of the last 90 s at most: intro.wav what the game sends out (tap 0), intro-cd.wav what it reads from the disc (tap 1)."""
+    english(); first = [sound_total(0), sound_total(1)]; t0 = time.time(); n = 0; seen = []
     while card() != BOOK:
         if time.time() - t0 > 300: fail(f'the opening never ends: card {card()}')
         if card() not in seen: seen.append(card())
         shot(f'intro{n:02d}'); n += 1; frames(250)
-    b = sound_total(); count = min(b - a, 44100 * 90)
-    r = call('audio_wav', path=f'{W}/logs/intro.wav', tap=0, start=str(b - count), count=str(count))
-    print(f'intro: cards {seen}, {time.time() - t0:.0f} s, sound {r}')
+    for tap, name in ((0, 'intro'), (1, 'intro-cd')):
+        end = sound_total(tap); count = min(end - first[tap], 44100 * 90)
+        r = call('audio_wav', path=f'{W}/logs/{name}.wav', tap=tap, start=str(end - count), count=str(count))
+        print(f'{name}: {r}')
+    print(f'intro: cards {seen}, {time.time() - t0:.0f} s')
 
 def load():
     options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); click(*SLOT); arrive(NOTE_VIEW, 'loaded', limit=90)
