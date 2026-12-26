@@ -43,7 +43,8 @@ dbg.trace = []; filming = True
 reached = []
 for _, x, y, want, stay in PATH:
     if pictures >= NEED: break
-    click(x, y)
+    before = card(); click(x, y)
+    if want is not None and before != want and not moved(before, 40): click(x, y - 12)      # the hand stopped just off the spot
     if want is not None:
         limit = time.time() + 120
         while card() != want and pictures < NEED:

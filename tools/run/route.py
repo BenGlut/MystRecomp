@@ -27,9 +27,27 @@ def arrive(want, what, limit=60):
         frames(25)
     frames(100); settle(); say(f'{what}: card {want}'); shot(what)
 
+def moved(before, limit):
+    """True once the card is no longer `before`, False after `limit` seconds."""
+    end = time.time() + limit
+    while card() == before:
+        if time.time() > end: return False
+        frames(25)
+    return True
+
+def go(x, y, want, what, limit=60):
+    """Click and arrive on card `want`; a click that changes nothing is tried again a little to the side."""
+    for dx, dy in ((0, 0), (0, -12), (0, 12), (-16, 0), (16, 0)):
+        before = card(); click(x + dx, y + dy)
+        if before == want or moved(before, limit): break
+    arrive(want, what, limit)
+
 def english():
     reach('menu', lambda: card() == MENU, keys='CROSS START', limit=90); frames(100)
-    click(91, 45)                                                                      # ENGLISH
+    for y in (38, 32, 44, 26):                                                         # ENGLISH; the hand may stop a few units off
+        click(91, y)
+        if moved(MENU, 8): return
+    fail('the language menu does not answer')
 
 def start():
     english()
@@ -106,13 +124,11 @@ def main():
     if mode != 'intro': start()
     if mode == 'intro': intro()
     elif mode == 'switch':
-        for x, y, want in WAY[:2]:
-            click(x, y); arrive(want, f'view{want}')
+        for x, y, want in WAY[:2]: go(x, y, want, f'view{want}')
         before = pixels(shot('switch-before')); click(*SWITCH); frames(300); settle(); after = pixels(shot('switch-after'))
         print(f'switch: card {card()}, picture {"unchanged" if same(before, after, 0.001) else "changed"}')
     elif mode == 'save':
-        for x, y, want in WAY:
-            click(x, y); arrive(want, f'view{want}')
+        for x, y, want in WAY: go(x, y, want, f'view{want}')
         click(402, 297); arrive(NOTE, 'note-open')
         press('CROSS'); arrive(NOTE_VIEW, 'note-closed')
         options(); click(*SAVE_GAME); frames(1800); shot('save-blocks')                   # the game looks at both cards first
