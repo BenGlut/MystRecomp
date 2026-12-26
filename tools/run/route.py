@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """route.py save|load|switch|intro|explore|soak [minutes]: Myst from the start, in English, every step waiting for the card number the game holds in memory.
-  save    the island, the dock, Atrus's note by the library opened and closed, a save named A in the first block of card 1
+  save    the island, the dock, Atrus's note by the library opened and closed, a save named A in the first block of the right-hand card
   load    after a restart: that save loaded from the options, back where it was made
   switch  the marker switch on the dock thrown: a picture before and after
   intro   the logos and the opening film played to the end, nothing pressed; their sound in logs/intro.wav
@@ -17,7 +17,7 @@ BOOK, NOTE_VIEW, NOTE = 9002, 8079, 25971     # the Myst linking book, the path 
 WAY = [(365, 105, 8336), (255, 215, 2737), (140, 205, 5026), (265, 140, 6798),        # the panel in the book, the dock, the stairs
        (265, 215, 7516), (515, 150, 7902), (255, 222, NOTE_VIEW)]                     # past the tower, up to the library path
 LOAD_GAME, SAVE_GAME, BACK = (342, 88), (336, 128), (353, 268)                        # lines of the options book
-SLOT, OK = (92, 62), (180, 290)
+SLOT, OK = (328, 65), (180, 290)                                                      # SLOT: the first block of the right-hand card
 SWITCH = (365, 208)                                                                   # the lever on top of the box at the end of the dock
 
 def arrive(want, what, limit=60):
@@ -90,6 +90,7 @@ def intro():
         if time.time() - t0 > 300: fail(f'the opening never ends: card {card()}')
         if card() not in seen: seen.append(card())
         shot(f'intro{n:02d}'); n += 1; frames(250)
+        if n in (4, 8): print('spu:', {k: v for k, v in call('spu_status').items() if k in ('ctrl', 'main_l', 'main_r', 'cd_l', 'cd_r', 'reverb_on')})
     for tap, name in ((0, 'intro'), (1, 'intro-cd')):
         end = sound_total(tap); count = min(end - first[tap], 44100 * 90)
         if count <= 0: print(f'{name}: nothing came in'); continue
@@ -146,6 +147,7 @@ def main():
         click(402, 297); arrive(NOTE, 'note-open')
         press('CROSS'); arrive(NOTE_VIEW, 'note-closed')
         options(); click(*SAVE_GAME); frames(1800); shot('save-blocks')                   # the game looks at both cards first
+        print('mc_status:', call('mc_status')); print('card reads:', call('card_read_summary'))
         click(*SLOT); frames(300); shot('name')
         name_and_confirm(); shot('saved')
         click(*BACK); arrive(NOTE_VIEW, 'back')
