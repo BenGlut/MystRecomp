@@ -86,3 +86,7 @@ if (( ${#present[@]} )); then
   zip -q -d "${ZIP}" "${present[@]}"
   echo "removed from the kit: ${present[*]}"
 fi
+
+# Myst has no HD pack yet: the framework's "HD Texture Packs" switch would do nothing, so the kit does not offer it. Both copies go,
+# the staged one and the source the player's own rebuild would stage again.
+zip -q -d "${ZIP}" 'mods/bundled/psx.enhancement.hd-textures/*' 'psxrecomp/mods/builtin/packages/psx.enhancement.hd-textures/*'

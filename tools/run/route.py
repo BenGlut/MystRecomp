@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""route.py save|load|switch|intro|soak [minutes]: Myst from the start, in English, every step waiting for the card number the game holds in memory.
+"""route.py save|load|switch|intro|explore|soak [minutes]: Myst from the start, in English, every step waiting for the card number the game holds in memory.
   save    the island, the dock, Atrus's note by the library opened and closed, a save named A in the first block of card 1
   load    after a restart: that save loaded from the options, back where it was made
   switch  the marker switch on the dock thrown: a picture before and after
   intro   the logos and the opening film played to the end, nothing pressed; their sound in logs/intro.wav
+  explore after save: the save loaded, then forward from the library path, a picture and the card number after each step
   soak    after save: for 30 minutes, the save loaded, the note opened and closed, the view turned and turned back. Fails under 49
           pictures a second over the whole run, on a sound gap or on code nobody translated
 tools/run/run.sh build-release tools/run/route.py save   (then the same with load)"""
@@ -76,6 +77,11 @@ def wait(want, limit=40):
         frames(25)
     frames(100); return True
 
+def explore():
+    load()
+    for i, (x, y) in enumerate(((272, 150), (272, 150), (272, 170), (272, 150), (272, 150))):
+        click(x, y); frames(600); settle(); say(f'step {i}: card {card()}'); shot(f'explore{i}-{card()}')
+
 def soak(minutes):
     load(); gaps = underruns(); t0 = mark = time.time(); f0 = fm = frame(); laps = 0; reloads = []; views = set()
     while time.time() - t0 < minutes * 60:
@@ -114,8 +120,9 @@ elif mode == 'save':
     point(*OK); press('CROSS', hold=12); frames(900); shot('saved')
     click(*BACK); arrive(NOTE_VIEW, 'back')
 elif mode == 'load': load()
+elif mode == 'explore': explore()
 elif mode == 'soak': soak(float(sys.argv[2]) if len(sys.argv) > 2 else 30)
-else: fail(f'save, load, switch, intro or soak, not {mode}')
+else: fail(f'save, load, switch, intro, explore or soak, not {mode}')
 if mode in ('save', 'load'): blocks()
 a = call('audio_stats'); print('sound:', [(t['name'], t['audible'], t['peak']) for t in a['taps']], 'underruns', a.get('out', {}).get('underruns'))
 report()
