@@ -30,7 +30,7 @@ pack)
   step "package";    rm -rf dist; SKIP_BUILD=1 "$BASH4" scripts/package_setup_kit.sh macos-arm64 > logs/kit-package.log 2>&1
   Z="$(ls dist/*.zip)"; ls -l "$Z"
   step "audit";      unzip -Z1 "$Z" > logs/kit-files.txt
-  if grep -E -i '^generated/|\.(cue|iso|chd|bin|sbi|str|xa|pak|raw|mcd|mcr)$|(^|/)(CHANNEL\.OUT|SLES_002\.18)$|^saves/' logs/kit-files.txt | grep -v '^bios/openbios\.bin$'; then
+  if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Myst \(Europe\) \(En,Fr,De,Es,It\).*\.(bin|cue)$|(^|/)(CHANNEL\.OUT|CREDITS\.STR|DEBUG\.OUT|INTRO\.STR|LEGAL\.RAW|LOGOS\.STR|MECHAN\.OUT|MYSTG\.PAK|MYSTIS\.OUT|SELEN\.OUT|SLES_002\.18|STONE\.OUT)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' logs/kit-files.txt; then     # the workflow's own test
     echo "the kit holds disc-derived or per-user files"; exit 1; fi
   grep -q '^Myst$' logs/kit-files.txt; grep -q '^bios/openbios.bin$' logs/kit-files.txt
   step "unzip";      unzip -q -o "$Z" -d "$A"; mkdir -p "$A/tools" "$A/ISO" "$A/logs"; cp -R tools/run "$A/tools/"
