@@ -8,12 +8,25 @@
 - Track 1: 658,997,472 bytes, MD5 0b2076c28aef258bea37a04a24e06fd6, SHA-1 921e4e36ddea48c3eb20c2e2354f5d4014ca3a50, CRC-32 1c9f467b.
 - Serial SLES-00218, volume MYST. Program SLES_002.18: load 0x80010000, entry 0x80028128, size 0x6A000.
 
-## Code
+## Code (read on the disc)
 
-To be studied: other code files (`tools/study/scan_code.py`), overlays and their load addresses, frame step, pads.
+- One program. `scan_code.py`: of 20 data files, only SLES_002.18 holds code (1161 `jr ra`). MYSTIS, CHANNEL, SELEN, MECHAN, STONE, DUNNY and LANG.OUT are script bytecode (magic `EDOC`), one per Age; the program says "ViSOS v0.3, Visual Sciences". So no overlays and no `aot/overlays.json`.
+- The program starts its first script from its own command line `/c65280 /i9000 lang.out /pal`. No `lui 0xBFC7/0xBFC8`: it does not read the BIOS region letter.
+- No CD audio. Films: INTRO, LOGOS, CREDITS.STR (Form 2, XA sound). Game sound is inside `!SMN` streams (Form 1) and goes through the SPU.
+- Mouse: the scripts have EnableMouse, GetMouseX, GetMouseY. psxrecomp emulates the PlayStation Mouse; `game.toml [controller] special_devices = ["mouse"]` offers it.
+- Saves: memory card names BESLES-00218 (the program also holds BASCUS-94602), slots bu00: and bu10:.
+- Copy protection: none seen; a 1996 disc, older than LibCrypt (1998). No `.sbi` asked for.
+- Languages: chosen at the start (lang.out); French, German, Italian and Spanish texts in four `.txt` files, English in the program.
 
-- Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
-- When one loads below 0x8007A000, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
+## Pictures on the disc (for HD, version 0.2.0)
+
+- `MYSTG.PAK` with `MYSTG.IDX` (3593 entries of offset, size, hash): 2905 `!RMN` stills (544x333, stored 544x336: whole 16x16 blocks, own packing), 548 `!SMN` streams (479 MB, animations with sound), 3 `RW24` raw 24-bit pictures (640x256), 1 picture of 64x64, 136 small tables.
+- Outside it: `LEGAL.RAW` (RW24, 640x200), three `.STR` films, the font `MYSTFONT.SPR` (`SRLE`). No TIM picture found in the program or the scripts.
+
+## Existing work
+
+Searched 2026-12-26 (web, GitHub): no port, recompilation or decompilation of the PlayStation version. ScummVM plays only the Windows versions (another data format); nothing from it is used. `niemasd/GameDB-PSX` lists the disc's files.
+What this port brings: (1) the PlayStation game, all five languages, as a native program on macOS, Windows and Linux; (2) the player's own mouse as a PlayStation Mouse; (3) no console, no emulator setup: the player's disc image is enough; (4) later, sharper stills and films made on the player's computer; (5) the disc's formats written down for the next person.
 
 ## Commands
 

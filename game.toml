@@ -44,6 +44,9 @@ aspect_ratio = "4:3"
 
 [controller]
 default_mode = "digital"
+# The game's scripts read a PlayStation Mouse (EnableMouse, GetMouseX, GetMouseY in SLES_002.18): the launcher offers it, driven by
+# the computer's mouse. The digital pad stays the default.
+special_devices = ["mouse"]
 
 # Online mount gate: digests + track count + optional TOC fingerprint
 # (see docs/NETPLAY.md).
