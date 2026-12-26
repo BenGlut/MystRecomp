@@ -16,7 +16,18 @@
 - Mouse: the scripts have EnableMouse, GetMouseX, GetMouseY. psxrecomp emulates the PlayStation Mouse; `game.toml [controller] special_devices = ["mouse"]` offers it.
 - Saves: memory card names BESLES-00218 (the program also holds BASCUS-94602), slots bu00: and bu10:.
 - Copy protection: none seen; a 1996 disc, older than LibCrypt (1998). No `.sbi` asked for.
+- Black screen at start with OpenBIOS, seen and fixed: before allocating its picture buffer the game calls `memset(NULL, 0, 0x85E00)`
+  (BIOS A0:2B, at 0x80037F48). The Sony BIOS refuses a NULL address; OpenBIOS filled from address 0 and wiped the exception vector.
+  psxrecomp now refuses it too (OpenBIOS only).
 - Languages: chosen at the start (lang.out); French, German, Italian and Spanish texts in four `.txt` files, English in the program.
+
+## In the running game
+
+- The card on screen is the number at 0x80070618: 9000 language menu, 9002 the Myst linking book, 8336 first view of the dock,
+  8079 the path where Atrus's note lies, 25971 the note held open. The numbers are the original HyperCard ones.
+- The pointer is at 0x80070C34 (x) and 0x80070C36 (y), in the game's 544x332 view; the picture shown is 640x480.
+- Select opens the options book (Load Game, Save Game, transitions, sounds); Start pauses. A save asks for a block, then a name.
+- A new view appears strip by strip while it is read from the disc; `tools/run/route.py` waits for the picture to stand still.
 
 ## Pictures on the disc (for HD, version 0.2.0)
 

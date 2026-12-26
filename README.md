@@ -1,21 +1,195 @@
-# Myst Recompiled
+<h1 align="center">Myst Recompiled</h1>
 
-Myst for the PlayStation (Europe (PAL), disc SLES-00218), translated to native code for macOS, Windows and Linux with
-[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp).
+<p align="center">
+  <b>The PlayStation version of Myst, running as a native program on your computer.</b><br>
+  Its five languages, no BIOS to find. Built from <i>your own</i> disc.
+</p>
 
-**Early work: there is nothing to download, and the game was not started yet.** [NOTES.md](NOTES.md) says what is known.
+TO CHECK: the film and the top of the page (buttons, moving picture, icons) are not made yet.
 
-You need your own copy of the game. No code, picture or sound from the disc is stored here: the game is built on your computer from your
-own disc image, a `.cue` file with its `.bin` file.
+> [!IMPORTANT]
+> **You need your own copy of the game.** This project contains no game code or data
+> from the disc. The game is built on your computer from your disc image.
 
-## Build from source (not tested yet)
+## Contents
+
+- [What it looks like](#what-it-looks-like)
+- [What works](#what-works)
+- [Play in four steps](#play-in-four-steps)
+- [Controls](#controls)
+- [Troubleshooting](#troubleshooting)
+- For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
+- [Credits](#credits), [license](#license) and [legal](#legal)
+
+## What it looks like
+
+TO CHECK: six pictures of this port (language menu, the linking book, the dock, the library path, Atrus's note, the options book).
+
+## What works
+
+| | |
+|---|---|
+| **Played** | TO CHECK. So far a script has chosen English, opened the linking book, walked from the dock to the library, opened and closed Atrus's note and saved on the memory card. The rest of the game is not tested |
+| **Speed** | TO CHECK: not measured over a long run |
+| **Sound** | TO CHECK: the sound is produced; it was not listened to against a console |
+| **Memory card** | TO CHECK: a game was saved; loading it after a restart is not proven yet |
+| **Languages** | The five languages of the disc are in the first menu. English was played; French, German, Spanish and Italian are not tested |
+| **BIOS** | None to find: the free OpenBIOS is built in |
+
+This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
+and a mouse are not tested. Tell us how far you get: open an issue with your system and the place in the game.
+
+## Play in four steps
+
+### 1. Download the game for your system
+
+| macOS | Windows | Linux |
+|:---:|:---:|:---:|
+| Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
+| `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
+| TO CHECK | TO CHECK | TO CHECK |
+
+All three are on the latest release page. Unzip yours into a folder of its own, for example `Documents/Myst`.
+
+### 2. Have your disc image ready
+
+You need the **European (PAL) disc, SLES-00218** (English, French, German, Spanish, Italian), as a `.cue` file with its `.bin`
+file beside it. To make an image from your own disc, use [redumper](https://github.com/superg/redumper) with a CD drive.
+
+### 3. Install the build tools (once)
+
+The game is compiled on your computer, so it needs a C compiler and a few tools.
+
+| System | What to do |
+|---|---|
+| **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
+| **Windows** | Nothing: the kit fetches its own tools. |
+| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
 
 ```bash
-git clone --recursive <this repository>
+xcode-select --install
+```
+
+```bash
+brew install cmake ninja python
+```
+
+### 4. Start the game and let it build itself
+
+1. In the folder you unzipped, open **`Myst`** (`Myst.exe` on Windows).
+2. In the setup window, click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
+3. Click **Generate & rebuild…** and wait. TO CHECK: time and size.
+4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
+
+In the game's first menu, move the hand onto your language and press **Cross** (`X` on the keyboard).
+
+Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
+settings in the setup window. Keep a copy of them before you change version.
+
+> [!TIP]
+> **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
+> on the folder you unzipped (adjust the path), then open the game again:
+> ```bash
+> xattr -dr com.apple.quarantine ~/Documents/Myst
+> ```
+
+## Controls
+
+The buttons of the original pad, on the keyboard:
+
+| Pad | Key | In the game |
+|:---:|:---:|---|
+| D-pad | Arrow keys | Move the hand |
+| Cross | `X` | Walk, turn, take, choose |
+| Triangle | `A` | In the options book: the language |
+| Select | Right `Shift` | The options book: load, save, sounds, transitions |
+| Start | `Enter` | Pause |
+
+The game also reads a PlayStation Mouse, and the launcher offers one driven by your computer's mouse (not tested yet). Every
+key can be changed in the launcher's **Controller** page.
+
+## Troubleshooting
+
+<details>
+<summary><b>The build does not accept my disc</b></summary>
+
+Only the European version, SLES-00218, is supported. Choose the `.cue` file, not the `.bin`, and keep both in the same folder,
+with their names unchanged.
+</details>
+
+<details>
+<summary><b>"No module named 'tomllib'", or the setup stops at once</b></summary>
+
+Python is too old: it must be 3.11 or newer, and the one that comes with macOS is not. Install a newer one with
+`brew install python`, then open the game from a new Terminal window. `python3 --version` shows which one is used.
+</details>
+
+<details>
+<summary><b>The first menu does not answer</b></summary>
+
+**Cross** chooses only what the hand points at: move it onto a language with the arrows first.
+</details>
+
+<details>
+<summary><b>"Save Game" says "No Memory Card"</b></summary>
+
+The game takes a few seconds to look at the memory cards. Wait for the empty blocks to appear, then pick one.
+</details>
+
+<details>
+<summary><b>Still stuck?</b></summary>
+
+Open an issue with your system, the step where it stops and the last lines shown in the terminal.
+</details>
+
+## Build from source
+
+The kit is the simple way to play. To work on the project, with the tools of step 3:
+
+```bash
+git clone --recursive https://github.com/BenGlut/MystRecomp
+```
+
+```bash
+cd MystRecomp
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py generate --config game.toml --project-root . --disc "path/to/your disc.cue"
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --exe-basename Myst
 ```
 
-It needs a C and C++ compiler, CMake, Ninja and Python 3.11 or newer.
+## Framework
 
-Unofficial fan project. Myst belongs to its owners. Licence: [LICENSE](LICENSE).
+The game's MIPS code is translated to C ahead of time by [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp), then
+compiled for your computer. The launcher is [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
+[NOTES.md](NOTES.md) explains how the disc and the game's scripts work.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `game.toml`, `seeds/` | Configuration of the game and list of its functions |
+| `tools/` | Checks, the script that plays the game, measures |
+| `packaging/`, `scripts/` | How the kits are made |
+| `psxrecomp/`, `recomp-ui/` | Framework submodules |
+| [`NOTES.md`](NOTES.md) | How the game works, what was found on the disc |
+
+## Credits
+
+- **[psxrecomp and recomp-ui](https://github.com/RetroPortingToolKit)**: the recompiler, the runtime and the launcher.
+- **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/openbios)** of the PCSX-Redux project (MIT): the free PlayStation BIOS.
+
+No port or decompilation of the PlayStation version of Myst was found (searched 2026-12-26).
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE) for this project's own work. The submodules keep their own licenses.
+
+## Legal
+
+This is an unofficial fan project, not affiliated with or endorsed by Cyan, Broderbund, Psygnosis or Sony. Names and pictures
+belong to their owners. No game data is distributed here: use a disc you own, and keep the built game for yourself.

@@ -6,7 +6,7 @@ year = 1996
 serial = "SLES-00218"
 region = "Europe (PAL)"
 languages = ["en", "fr", "de", "es", "it"]
-summary = "Myst, from your own disc."
+summary = "Myst, the PlayStation version with its five languages, built from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -37,8 +37,12 @@ windows = "not tested"
 linux = "not tested"
 
 [[status]]
-area = "The whole game"
+area = "Start, language menu, island"
+state = "Played by a script on macOS (Apple Silicon), from a source build: English, the linking book, the dock, the library path, Atrus's note, a save on the memory card"
+
+[[status]]
+area = "The rest of the game, other languages, mouse, real controller, Windows, Linux"
 state = "Not tested yet"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "No kit to download yet."
