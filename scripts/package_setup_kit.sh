@@ -87,6 +87,16 @@ if (( ${#present[@]} )); then
   echo "removed from the kit: ${present[*]}"
 fi
 
-# Myst has no HD pack yet: the framework's "HD Texture Packs" switch would do nothing, so the kit does not offer it. Both copies go,
-# the staged one and the source the player's own rebuild would stage again.
-zip -q -d "${ZIP}" 'mods/bundled/psx.enhancement.hd-textures/*' 'psxrecomp/mods/builtin/packages/psx.enhancement.hd-textures/*'
+# Myst has no HD pack yet, so the launcher does not show the framework's "HD Texture Packs" switch. The package stays in the kit, its feature
+# hidden: removing it left the plugin the program registers without a manifest, which fails the framework's mod audit (--audit-mod-plugins).
+# Both copies change, the staged one and the source the player's own rebuild stages again.
+ZIP_ABS="$(pwd)/${ZIP}"
+HD_DIR="$(mktemp -d)"
+for f in mods/bundled/psx.enhancement.hd-textures/1.0.0/manifest.toml \
+         psxrecomp/mods/builtin/packages/psx.enhancement.hd-textures/1.0.0/manifest.toml; do
+  mkdir -p "${HD_DIR}/$(dirname "$f")"
+  unzip -p "${ZIP}" "$f" | awk '{ print } /^default_enabled = false\r?$/ { print "hidden = true" }' > "${HD_DIR}/$f"
+  [[ "$(grep -c '^hidden = true' "${HD_DIR}/$f")" == 1 ]] || { echo "could not hide the HD switch in $f" >&2; exit 1; }
+  (cd "${HD_DIR}" && zip -q "${ZIP_ABS}" "$f")
+done
+rm -rf "${HD_DIR}"
