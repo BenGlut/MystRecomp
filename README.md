@@ -22,10 +22,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/hero.webp" alt="From the dock of the island to the library: the hand points at the way and the view moves on" width="760">
+  <img src="docs/readme/hero.webp" alt="Views of Myst island seen from near: the original picture on the left of the line, the HD view on its right" width="760">
 </p>
 
-<p align="center"><sub>Recorded from this port, played by a script.</sub></p>
+<p align="center"><sub>Recorded from this port: the same views with HD Views off and on. Left of the line: the picture of the disc. Right: DualPass HD, 4x.</sub></p>
 
 <div align="center">
 
