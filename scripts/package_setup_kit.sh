@@ -62,7 +62,7 @@ for f in CMakeLists.txt game.toml game_options.toml VERSION codegen_setup.c \
   args+=(--project-file "$f")
 done
 args+=(--project-dir seeds)
-for d in aot tools/assets; do if [[ -d "$d" ]]; then args+=(--project-dir "$d"); fi; done
+for d in aot tools/assets mods/plugins; do if [[ -d "$d" ]]; then args+=(--project-dir "$d"); fi; done
 MYST_RELEASE_VERSION="$(cat VERSION)" psxrecomp/tools/package_setup_host.sh \
   --build-dir build-ci --artifact "${ARTIFACT}" \
   --zip-prefix MystRecomp --exe-name "${EXE}" \

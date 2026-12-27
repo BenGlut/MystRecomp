@@ -16,6 +16,13 @@ set(PSX_LAUNCHER_MOD_COMMIT_WORKER_SAFE ON CACHE BOOL
     "Run mod preparation on the launcher's worker, with progress" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
+# A program for players leaves out the engine's diagnostic recorders: they read the video memory back at each field and fill memory
+# little by little. Set after runtime.cmake, whose release mode wants every BIOS translated already, which a setup kit cannot have.
+# For development, and for a test that reads a recorder: -DPSX_BUILD_MODE=quick.
+if(NOT PSX_BUILD_MODE AND NOT PSX_DEBUG_TOOLS)
+    set(PSX_BUILD_MODE release)
+endif()
+
 # Code that the game loads later (overlays) is translated ahead of time when aot/overlays.json lists it.
 set(_overlays)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/aot/overlays.json")
@@ -25,6 +32,7 @@ endif()
 psxrecomp_add_game_runtime(psx-runtime
     PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
     ENABLE_SETUP_WIZARD
+    TCP_DEBUG_RELEASE       # opens no port by itself: only PSX_DEBUG_SERVER=1 or the TCP Debug Server mod, for the tests of a kit
     WINDOW_TITLE "Myst"
     EXE_NAME "Myst"
     DEFAULT_GAME_CONFIG_PATH "game.toml"
@@ -36,6 +44,25 @@ psxrecomp_add_game_runtime(psx-runtime
     GEN_FULL_GLOB "generated/SLES_002.18_full_*.c"
     CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
 )
+
+# HD views made from the player's disc (myst.hd-views): the plugin runs tools/assets/myst_hdviews.py with the Python that builds the
+# game, and that script runs myst-still-tool (reading and finishing the pictures) from the folder of the game.
+find_package(Python3 COMPONENTS Interpreter)
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/myst_hd_views.cpp")
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/myst_hd_views.cpp" PROPERTIES
+    COMPILE_DEFINITIONS "MYST_PYTHON=\"${Python3_EXECUTABLE}\";MYST_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
+add_executable(myst-still-tool "${CMAKE_CURRENT_SOURCE_DIR}/tools/assets/still_tool.c")
+target_include_directories(myst-still-tool PRIVATE "${PSXRECOMP_ROOT}/runtime/third_party"
+    "${CMAKE_CURRENT_SOURCE_DIR}/recomp-ui/src/third_party")
+if(NOT WIN32)
+    target_link_libraries(myst-still-tool PRIVATE m)
+else()
+    psxrecomp_windows_manifest(myst-still-tool)     # UTF-8 paths, as the game has
+endif()
+add_dependencies(psx-runtime myst-still-tool)
+add_custom_command(TARGET psx-runtime POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:myst-still-tool>" "$<TARGET_FILE_DIR:psx-runtime>"
+    VERBATIM)
 
 foreach(_cfg game.toml game_options.toml)
     add_custom_command(TARGET psx-runtime POST_BUILD

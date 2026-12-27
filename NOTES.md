@@ -55,6 +55,22 @@
 - `MYSTG.PAK` with `MYSTG.IDX` (3593 entries of offset, size, hash): 2905 `!RMN` stills (544x333, stored 544x336: whole 16x16 blocks, own packing), 548 `!SMN` streams (479 MB, animations with sound), 3 `RW24` raw 24-bit pictures (640x256), 1 picture of 64x64, 136 small tables.
 - Outside it: `LEGAL.RAW` (RW24, 640x200), three `.STR` films, the font `MYSTFONT.SPR` (`SRLE`). No TIM picture found in the program or the scripts.
 
+## HD views (for 0.3.0)
+
+- A `!RMN` still is: magic, width, height, coded width, coded height, then a compressed frame like Sony's BS format, macroblocks column
+  by column. The game's own unpacker (function 0x8003F21C of SLES_002.18, its table built by 0x8003EF40) is not the textbook one: it
+  drops some codes and nudges the quant scale. `tools/assets/still_tool.c` therefore runs those two functions in a small MIPS I
+  interpreter, from the SLES_002.18 of the player's disc: nothing of the program is in the repository or in the kit. The picture maths
+  after that are the engine's. 20 full views decoded so were equal, byte for byte, to what the running game had in video memory
+  (the only dots that differed were under the pointer, gulls and a moving book).
+- The pack (`tools/assets/myst_hdviews.py`): every full view of the disc through Scale2x, then Real-ESRGAN, four times larger, JPEG.
+  The framework (`gpu_still_hd`) knows a view by the words the game sends to the MDEC, and compares each dot on screen with the
+  view's own: a dot still equal to it shows the HD block, a dot of the pointer, of a dissolve or of an animation is drawn as without
+  the pack. So a pack holds no original picture, and nothing moves or changes in the game.
+- `!SMN` streams with pictures: 132, 54,436 small pictures, none the size of the screen. They are not in the pack: a moving
+  rectangle keeps the disc's picture inside an HD view. In a book page that is a framed picture; over a room or a model the edge of the
+  rectangle can be seen (the disc's compression blocks stay inside it).
+
 ## Existing work
 
 Searched 2026-12-26 (web, GitHub): no port, recompilation or decompilation of the PlayStation version. ScummVM plays only the Windows versions (another data format); nothing from it is used. `niemasd/GameDB-PSX` lists the disc's files.
