@@ -2,6 +2,7 @@ Myst for the PlayStation (Europe (PAL), SLES-00218), running as a native program
 
 **Updating: unzip into a new folder; over the old one, the old game would still start.** Then copy your `saves` folder (or
 `build-release/saves`) into the new one.
+If you moved the folder after the installation, unzip into a new one.
 
 New in 0.3.0: **HD Views (from your disc)**, in the launcher's **Mods**, off by default. Every full view of the disc is made
 four times larger on your computer, from your own disc, once: turn it on, press **Play**, wait for the progress bar. It needs

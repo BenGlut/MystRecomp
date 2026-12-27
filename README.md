@@ -135,6 +135,8 @@ In the game's first menu, move the hand onto your language and press **Cross** (
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
 settings in the setup window. Keep a copy of them before you change version. Nothing else is recorded unless you turn it on in the launcher's **Mods** page.
 
+**Updating:** if you moved the folder after the installation, unzip into a new one, then copy your saves into it.
+
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
 > on the folder you unzipped (adjust the path), then open the game again:
