@@ -35,6 +35,8 @@
 
 **Languages in the game:** 🇬🇧 English · 🇫🇷 French · 🇩🇪 German · 🇪🇸 Spanish · 🇮🇹 Italian
 
+**The disc you need:** `Myst (Europe) (En,Fr,De,Es,It)`, reference SLES-00218. The reference is printed on the disc and on its box.
+
 </div>
 
 <p align="center">
