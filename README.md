@@ -58,6 +58,7 @@
 - [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
+- [HD views](#hd-views)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
@@ -70,7 +71,7 @@
 | <img src="docs/screenshots/language.jpg" alt="The first menu: the game's five languages"> | <img src="docs/screenshots/linking-book.jpg" alt="The linking book that leads to the island"> | <img src="docs/screenshots/dock.jpg" alt="The dock, the first view of the island"> |
 | <img src="docs/screenshots/library.jpg" alt="The wooden path to the library"> | <img src="docs/screenshots/note.jpg" alt="Atrus's note to Catherine"> | <img src="docs/screenshots/shelves.jpg" alt="The bookshelf of the library"> |
 
-<p align="center"><sub>Pictures from this port, at the original resolution.</sub></p>
+<p align="center"><sub>Pictures from this port, at the original resolution. <a href="#hd-views">HD views</a> can be made from your disc.</sub></p>
 
 ## What works
 
@@ -140,6 +141,25 @@ settings in the setup window. Keep a copy of them before you change version. Not
 > ```bash
 > xattr -dr com.apple.quarantine ~/Documents/Myst
 > ```
+
+## HD views
+
+The kit can redraw every full view of the disc four times larger, on your computer, from your own disc. No artwork is
+included. It is off until you ask for it.
+
+1. In the launcher, open **Mods** and turn on **HD Views (from your disc)**.
+2. Press **▶ PLAY**. A progress bar shows the views being made, once; the game starts when they are ready. If you stop it,
+   the next start goes on where it was.
+
+It needs OpenGL and a graphics card with Metal or Vulkan. The AI program it uses, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN),
+is downloaded once (about 50 MB). Making the 2014 views took 38 minutes on a MacBook (M1) and 0.6 GB of disk.
+Turn the switch off to see the original views again.
+
+What it does not do:
+
+- **Moving pictures keep their original definition**: the animations and the films. Where an animation plays over a view, its
+  rectangle looks softer than the view around it.
+- The AI does not know the artwork: conifers can look painted, and the spines of books a little wavy.
 
 ## Controls
 

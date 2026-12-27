@@ -6,7 +6,9 @@
 # PSX_VSYNC=0: with the screen of the computer asleep, a picture that waits for the screen never comes and the game stops after a few frames.
 # PSX_X_INPUT_INJECT_FULL=1: the script may plug the pads in; without it a computer with no pad gives the game none.
 source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/shots logs/walk; mkdir -p logs/shots saves-test
-export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1 PSX_INTERNAL_RESOLUTION=native PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
+export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1
+# plain pictures for the routes; NEW_PLAYER=1 keeps a new player's picture settings (speed measures)
+[ -n "$NEW_PLAYER" ] || export PSX_INTERNAL_RESOLUTION=native PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
 listening() { lsof -nP -iTCP:4378 -sTCP:LISTEN >/dev/null 2>&1; }
 for _ in $(seq 900); do listening || break; sleep 1; done            # another run of ours may still hold the port
 listening && { echo "port 4378 is in use"; exit 1; }

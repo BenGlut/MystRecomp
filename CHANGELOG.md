@@ -2,6 +2,19 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 - HD views from your disc
+
+- New in **Mods**: "HD Views (from your disc)", off by default. Every full view of the disc, four times larger, made once on your
+  computer from your own disc: a clean-up of the edges, then Real-ESRGAN (downloaded once, about 50 MB). No artwork is in the
+  kit. It needs OpenGL and a graphics card with Metal or Vulkan. The 2014 views took 38 minutes and 0.6 GB on a MacBook (M1).
+- Moving pictures (the animations and the films) keep their original definition. Where an animation plays over a view, its
+  rectangle looks softer than the view around it.
+- The AI does not know the artwork: conifers can look painted, and the spines of books a little wavy.
+- The player's program is built without the engine's diagnostic recorders (0.1.0 and 0.2.0 had them on).
+- A kit unzipped over an older folder asks you to run **Generate & rebuild**, instead of starting the old game without a word.
+- Framework: `95c5969d` of the branch shared with the other ports, plus the drawing of HD views (`75dd6099`). It also lets a
+  kit with more than 4000 files under `mods` start.
+
 ## 0.2.0 - the four other languages tried
 
 - French, German, Spanish and Italian were tried: Atrus's note, the options book and the save and load screens are in the chosen

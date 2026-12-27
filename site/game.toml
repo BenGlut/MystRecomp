@@ -37,13 +37,13 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "none"
-switch = ""
-command = ""
-ai_pass = false
-time = ""
-size = ""
-needs = []
+method = "switch"
+switch = "HD Views (from your disc)"
+command = "python3 tools/assets/myst_hdviews.py \"path/to/your disc.cue\" --out build-release/mods/hd-views --tool build-release/myst-still-tool"
+ai_pass = true
+time = "about 40 minutes on a MacBook (M1)"
+size = "about 600 MB"
+needs = ["OpenGL", "a graphics card with Vulkan or Metal"]
 
 [[adds]]
 id = "computer"
@@ -79,7 +79,7 @@ text = "The books and the Ages beyond the island were not tried in French, Germa
 text = "The Ages beyond the island have not been played."
 
 [[known_issues]]
-text = "No HD textures yet."
+text = "HD Views: moving pictures (animations, films) keep their original definition, and conifers can look painted and book spines a little wavy."
 
 [[known_issues]]
 text = "On the save screen, some letters of \"No Memory Card\" stay behind the blocks on the left, as in the original."

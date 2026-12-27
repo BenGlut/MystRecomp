@@ -3,7 +3,7 @@ id = "myst.hd-views"
 version = "1.0.0"
 name = "HD Views (from your disc)"
 author = "MystRecomp"
-description = "Every view of the disc, three times larger: a clean-up of the edges, then an AI. The pictures are made once, on this computer, from your disc, before the next start. Needs a graphics card with Vulkan or Metal. No artwork is included."
+description = "Every view of the disc, four times larger: a clean-up of the edges, then an AI. The pictures are made once, on this computer, from your disc, before the next start. Needs a graphics card with Vulkan or Metal. No artwork is included."
 license = "PolyForm-Noncommercial-1.0.0"
 resolver = "declarative"
 save_compatibility = "shared"
@@ -20,3 +20,8 @@ group = "Visual"
 default_enabled = false
 # Written by tools/assets/myst_hdviews.py when the views are ready.
 status_file = "mods/hd-views/status.txt"
+
+# Shows the pictures: without it the views are made and never drawn.
+[[plugin]]
+feature = "hd-views"
+id = "myst.hd-views"
