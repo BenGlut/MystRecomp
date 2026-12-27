@@ -158,7 +158,7 @@ included. It is off until you ask for it.
    the next start goes on where it was.
 
 It needs OpenGL and a graphics card with Metal or Vulkan. The AI program it uses, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN),
-is downloaded once (about 50 MB). Making the 2014 views took 38 minutes on a MacBook (M1) and 0.6 GB of disk.
+is downloaded once (about 50 MB). Making the 2016 views took about 38 minutes on a MacBook (M1) and 0.6 GB of disk.
 Turn the switch off to see the original views again.
 
 What it does not do:

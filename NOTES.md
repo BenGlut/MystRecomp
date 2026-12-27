@@ -67,6 +67,9 @@
   The framework (`gpu_still_hd`) knows a view by the words the game sends to the MDEC, and compares each dot on screen with the
   view's own: a dot still equal to it shows the HD block, a dot of the pointer, of a dissolve or of an animation is drawn as without
   the pack. So a pack holds no original picture, and nothing moves or changes in the game.
+- A full view is 544 or 543 dots wide. The two 543 ones (entries 1386 and 1387) are Atrus's note to Catherine in Italian, over two
+  backgrounds: they are stored and decoded as 544 x 336 like every view. A tool that keeps only 544 leaves them out; the engine's
+  `missed_pictures` then counts 1 on the note (2026-12-27). The pack has 2016 views.
 - `!SMN` streams with pictures: 132, 54,436 small pictures, none the size of the screen. They are not in the pack: a moving
   rectangle keeps the disc's picture inside an HD view. In a book page that is a framed picture; over a room or a model the edge of the
   rectangle can be seen (the disc's compression blocks stay inside it).

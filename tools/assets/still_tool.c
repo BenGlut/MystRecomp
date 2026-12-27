@@ -222,7 +222,8 @@ static void pak_open(Pak *p, char **argv) {
     load_program(argv[3]);
 }
 
-/* The entry, when it is a full view: its height, else 0. */
+/* The entry, when it is a full view: its height, else 0. Two Italian pictures (Atrus's note to Catherine) say 543 dots wide, not 544:
+ * they are stored and decoded as 544 x 336 like every view. */
 static int view_height(Pak *p, size_t i, uint32_t *off, uint32_t *size) {
     memcpy(off, p->idx + i * 12, 4);
     memcpy(size, p->idx + i * 12 + 4, 4);
@@ -230,7 +231,7 @@ static int view_height(Pak *p, size_t i, uint32_t *off, uint32_t *size) {
     uint8_t head[12];
     pak_read(p, *off, head, 12);
     int w = head[4] | head[5] << 8, h = head[6] | head[7] << 8, cw = head[8] | head[9] << 8, ch = head[10] | head[11] << 8;
-    return !memcmp(head, "!RMN", 4) && w == VW && h >= 332 && h <= 336 && cw == VW && ch == 336 ? h : 0;
+    return !memcmp(head, "!RMN", 4) && w >= VW - 1 && w <= VW && h >= 332 && h <= 336 && cw == VW && ch == 336 ? h : 0;
 }
 
 /* The words the game would send to the MDEC for this entry. */

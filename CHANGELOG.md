@@ -6,7 +6,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 - New in **Mods**: "HD Views (from your disc)", off by default. Every full view of the disc, four times larger, made once on your
   computer from your own disc: a clean-up of the edges, then Real-ESRGAN (downloaded once, about 50 MB). No artwork is in the
-  kit. It needs OpenGL and a graphics card with Metal or Vulkan. The 2014 views took 38 minutes and 0.6 GB on a MacBook (M1).
+  kit. It needs OpenGL and a graphics card with Metal or Vulkan. The 2016 views took about 38 minutes and 0.6 GB on a MacBook (M1).
 - Moving pictures (the animations and the films) keep their original definition. Where an animation plays over a view, its
   rectangle looks softer than the view around it.
 - The AI does not know the artwork: conifers can look painted, and the spines of books a little wavy.
