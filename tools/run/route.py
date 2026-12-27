@@ -18,6 +18,7 @@ WAY = [(365, 105, 8336), (255, 215, 2737), (140, 205, 5026), (265, 140, 6798),  
        (265, 215, 7516), (515, 150, 7902), (255, 222, NOTE_VIEW)]                     # past the tower, up to the library path
 LOAD_GAME, SAVE_GAME, BACK = (342, 88), (336, 128), (353, 268)                        # lines of the options book
 SLOT, OK = (328, 65), (180, 290)                                                      # SLOT: the first block of the right-hand card
+YES = (183, 254)                                                                      # "Load : MYST A": Yes
 SWITCH = (365, 208)                                                                   # the lever on top of the box at the end of the dock
 
 def arrive(want, what, limit=60):
@@ -99,7 +100,11 @@ def intro():
     print(f'intro: cards {seen}, {time.time() - t0:.0f} s')
 
 def load():
-    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); click(*SLOT); arrive(NOTE_VIEW, 'loaded', limit=90)
+    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); click(*SLOT); frames(300); shot('load-ask')
+    for dx, dy in ((0, 0), (8, -6), (-8, 6)):                                          # Yes answers over part of its picture only
+        before = card(); point(YES[0] + dx, YES[1] + dy); press('CROSS', hold=12)
+        if moved(before, 20): break
+    arrive(NOTE_VIEW, 'loaded', limit=90)
 
 def underruns(): return call('audio_stats').get('out', {}).get('underruns') or 0
 
