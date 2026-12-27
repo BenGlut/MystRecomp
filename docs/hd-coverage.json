@@ -1,0 +1,101 @@
+{
+ "version": "0.3.0",
+ "where": "0.3.0 macOS kit (built from 836d337) on an Apple M6 Mac, OpenGL, the 2016 views made by the kit from the disc, 2026-12-27; a script played the English, French, German, Italian and Spanish starts, the language menu, the options book, the views of the island, Atrus's note and a journal in the library.",
+ "counter": "hd_dots",
+ "counted": "In each frame it presents, the running game counts the dots of the screen that it replaced with the HD picture; a dot is replaced only while it still equals the picture of the disc. Each scene is [dots shown in HD, dots of the views looked at].",
+ "scenes": {
+  "island english": [
+   1975109,
+   1992672
+  ],
+  "island french": [
+   1975225,
+   1992672
+  ],
+  "island german": [
+   1975096,
+   1992672
+  ],
+  "island italian": [
+   1975052,
+   1992672
+  ],
+  "island spanish": [
+   1975001,
+   1992672
+  ],
+  "menus english": [
+   540696,
+   543456
+  ],
+  "menus french": [
+   540696,
+   543456
+  ],
+  "menus german": [
+   540696,
+   543456
+  ],
+  "menus italian": [
+   386915,
+   543456
+  ],
+  "menus spanish": [
+   540696,
+   543456
+  ],
+  "note and journal english": [
+   1263308,
+   1268064
+  ],
+  "note and journal french": [
+   1263308,
+   1268064
+  ],
+  "note and journal german": [
+   1263308,
+   1268064
+  ],
+  "note and journal italian": [
+   1263308,
+   1268064
+  ],
+  "note and journal spanish": [
+   1263308,
+   1268064
+  ],
+  "start and intro english": [
+   181032,
+   724608
+  ],
+  "start and intro french": [
+   181032,
+   724608
+  ],
+  "start and intro german": [
+   181032,
+   724608
+  ],
+  "start and intro italian": [
+   181032,
+   724608
+  ],
+  "start and intro spanish": [
+   181032,
+   724608
+  ]
+ },
+ "files": {
+  "looked_at": 23,
+  "with_pictures": 6,
+  "read_by_the_tool": 1
+ },
+ "left_out": [
+  "INTRO.STR, LOGOS.STR, CREDITS.STR: films, shown as they are (the logo films are the first looks of \"start and intro\", hence its low figure)",
+  "animations (the !SMN streams of MYSTG.PAK): moving pictures, their rectangle of a view keeps the disc's picture",
+  "the three raw 24-bit start-up screens of MYSTG.PAK and LEGAL.RAW (copyright, piracy warning, loading): not views of the game",
+  "MYSTFONT.SPR: the letters of the font, not a picture",
+  "the load and save screens: panels drawn by the game, not views. In the Italian run the third look of \"menus italian\" is the load screen, 14.5 % of the view in HD around the panel; in the four other languages that look stayed on the options book",
+  "the pointer and dissolves: drawn by the game over a view, shown as they are"
+ ]
+}
