@@ -7,6 +7,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - French, German, Spanish and Italian were tried: Atrus's note, the options book and the save and load screens are in the chosen
   language, and a game saved in one of them loads after a restart. The books and the other Ages were not tried in them.
 - The game is now built on the framework branch shared with the other ports (psxrecomp `64014b5e`). Nothing else changes in play.
+- A save and a save state made with 0.1.0 still load (tried on macOS).
 
 ## 0.1.0 - first version
 

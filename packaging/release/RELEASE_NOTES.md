@@ -9,7 +9,9 @@ shared with the other ports; nothing else changes in play. To update, keep your 
 - Five languages in the first menu.
 - Keyboard, controller or the computer's mouse as a PlayStation Mouse.
 
-Tested: TO CHECK.
+Tested on a Mac mini M4 with the macOS kit, played by a script: set up over 0.1.0, where the save on the memory card and a
+save state made with 0.1.0 still load; 30 minutes at 49.75 pictures a second without a sound gap; in French, German, Spanish
+and Italian, a game saved then loaded after a restart. The Windows kit's setup window starts on a test machine.
 
 Mouse and real controller: not tested. Not tested either: the books in the other languages, the Ages beyond the island,
 Windows and Linux in play. No person has played it yet.
