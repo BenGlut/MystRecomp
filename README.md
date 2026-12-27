@@ -32,9 +32,9 @@
 
 | | |
 |---|---|
-| **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, the library up to a book on its shelf, a save and its reload after a restart, the opening film to its end. All driven by a script on the macOS kit. The rest of the game is not played |
-| **Speed** | The original speed of the European disc: 49.75 pictures a second measured over 20 minutes on a Mac mini M4, without a sound gap |
-| **Memory** | The game takes about 0.6 GB while you play (Mac mini M4); building it takes up to 0.7 GB (MacBook M1) |
+| **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. All driven by a script on the macOS kit. The rest of the game is not played |
+| **Speed** | The original speed of the European disc: 49.75 pictures a second measured over 30 minutes on a Mac mini M4, without a sound gap |
+| **Memory** | The game takes up to 0.7 GB while you play (Mac mini M4); building it takes up to 0.7 GB (MacBook M1) |
 | **Sound** | The opening film's sound matches the disc's own track, at the low level the game asks the console for. Nobody has listened to the game against a console |
 | **Memory card** | Both cards work: a game saved, then loaded after restarting |
 | **Languages** | The five languages of the disc are in the first menu. English was played; French, German, Spanish and Italian are not tested |

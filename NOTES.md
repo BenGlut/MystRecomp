@@ -35,6 +35,10 @@
   with the same disc, so it is the game's own drawing. A game saved on either card loads after a restart (measured on the
   Mac mini).
 - Save Game is crossed out on the first linking book (also in PCSX-Redux).
+- 30 minutes on the Mac mini M4 (commit 532938e, silent SDL sound device, 2026-12-27): 49.75 pictures a second, 10 loads of 409 to 414
+  pictures of the game (the first one, from the linking book, 516), 0 untranslated calls, 0 underruns. Sound given to the device:
+  82,304,000 samples (1,866 s of a run of about 1,990 s); 4,870,286 dropped as overflow, the silent device reading a little slowly.
+  The game's memory went up to 682 MB; a kit's generate and rebuild up to 701 MB (MacBook M1).
 - After "Yes" on a load, the card number changes a few seconds before the load screen goes away: a script waits on the picture, not
   on the number (`load()` in `tools/run/route.py`).
 - Views with flying birds: the game shows a 24-bit still, then decodes small strips of it. psxrecomp blacked out the rest of the still

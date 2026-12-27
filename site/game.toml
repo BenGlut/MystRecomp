@@ -36,9 +36,26 @@ macos = "built"
 windows = "built"
 linux = "built"
 
+[hd]
+method = "none"
+switch = ""
+command = ""
+ai_pass = false
+time = ""
+size = ""
+needs = []
+
+[[adds]]
+id = "computer"
+text = "Myst as native code: a program of its own, not an emulator"
+
+[[adds]]
+id = "disc"
+text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
+
 [[status]]
 area = "Start, language menu, island, library"
-state = "Driven by a script on the macOS kit (Apple Silicon): English, the linking book, the dock and its switch, the path to the library, Atrus's note, the library up to a book on its shelf, save and reload"
+state = "Driven by a script on the macOS kit (Apple Silicon): English, the linking book, the dock and its switch, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, save and reload. 30 minutes at 49.75 pictures a second without a sound gap (Mac mini M4)"
 
 [[status]]
 area = "Films and sound"
