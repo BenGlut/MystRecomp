@@ -33,6 +33,8 @@
 |:---:|:---:|:---:|:---:|
 | **No BIOS to find** | **Original speed** | **Sound from your disc** | **5 languages** |
 
+**Languages in the game:** 🇬🇧 English · 🇫🇷 French · 🇩🇪 German · 🇪🇸 Spanish · 🇮🇹 Italian
+
 </div>
 
 <p align="center">
