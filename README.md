@@ -5,6 +5,50 @@
   Its five languages, no BIOS to find. Built from <i>your own</i> disc.
 </p>
 
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/myst/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/myst/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/myst/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/myst/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/MystRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/MystRecomp?label=version&color=9dbb5f" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/MystRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/MystRecomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="From the dock of the island to the library: the hand points at the way and the view moves on" width="760">
+</p>
+
+<p align="center"><sub>Recorded from this port, played by a script.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> | <img src="docs/readme/region.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **Original speed** | **Sound from your disc** | **5 languages** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/myst/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/myst/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/myst/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/myst/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/myst/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/myst/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/myst/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/myst/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/myst/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/myst/">日本語</a>
+</p>
+
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data
 > from the disc. The game is built on your computer from your disc image.
@@ -30,15 +74,15 @@
 
 ## What works
 
-| | |
-|---|---|
-| **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. All driven by a script on the macOS kit. The rest of the game is not played |
-| **Speed** | The original speed of the European disc: 49.75 pictures a second measured over 30 minutes on a Mac mini M4, without a sound gap |
-| **Memory** | The game takes up to 0.7 GB while you play (Mac mini M4); building it takes up to 0.7 GB (MacBook M1) |
-| **Sound** | The opening film's sound matches the disc's own track, at the low level the game asks the console for. Nobody has listened to the game against a console |
-| **Memory card** | Both cards work: a game saved, then loaded after restarting |
-| **Languages** | The five languages of the disc are in the first menu. English was played; French, German, Spanish and Italian are not tested |
-| **BIOS** | None to find: the free OpenBIOS is built in |
+| | | |
+|---|---|---|
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. All driven by a script on the macOS kit. The rest of the game is not played |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc: 49.75 pictures a second measured over 30 minutes on a Mac mini M4, without a sound gap |
+| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | The game takes up to 0.7 GB while you play (Mac mini M4); building it takes up to 0.7 GB (MacBook M1) |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | The opening film's sound matches the disc's own track, at the low level the game asks the console for. Nobody has listened to the game against a console |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | Both cards work: a game saved, then loaded after restarting |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The five languages of the disc are in the first menu. English was played; French, German, Spanish and Italian are not tested |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
 and a mouse are not tested. Tell us how far you get: open an issue with your system and the place in the game.
@@ -200,3 +244,15 @@ No port or decompilation of the PlayStation version of Myst was found (searched 
 
 This is an unofficial fan project, not affiliated with or endorsed by Cyan, Broderbund, Psygnosis or Sony. Names and pictures
 belong to their owners. No game data is distributed here: use a disc you own, and keep the built game for yourself.
+
+<!-- retcomm-readme-raid -->
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
+<!-- /retcomm-readme-raid -->
