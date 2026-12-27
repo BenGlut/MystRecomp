@@ -62,14 +62,18 @@ area = "Films and sound"
 state = "Opening film played to its end by a script; its sound matches the disc's track. Not listened to by a person"
 
 [[status]]
-area = "The rest of the game, other languages, mouse, real controller, play on Windows and Linux"
+area = "French, German, Spanish and Italian"
+state = "In each one a script held Atrus's note, opened the options book, saved, and loaded the save after a restart (macOS, Apple Silicon)"
+
+[[status]]
+area = "The rest of the game, mouse, real controller, play on Windows and Linux"
 state = "Not tested yet"
 
 [[known_issues]]
 text = "Only a script has played it: no person has played it yet."
 
 [[known_issues]]
-text = "French, German, Spanish and Italian are in the first menu but not tested."
+text = "The books and the Ages beyond the island were not tried in French, German, Spanish or Italian."
 
 [[known_issues]]
 text = "The Ages beyond the island have not been played."

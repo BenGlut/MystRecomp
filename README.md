@@ -76,12 +76,12 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. All driven by a script on the macOS kit. The rest of the game is not played |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. In French, German, Spanish and Italian: the note, the options book, a save and its reload. All driven by a script on macOS. The rest of the game is not played |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc: 49.75 pictures a second measured over 30 minutes on a Mac mini M4, without a sound gap |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | The game takes up to 0.7 GB while you play (Mac mini M4); building it takes up to 0.7 GB (MacBook M1) |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | The opening film's sound matches the disc's own track, at the low level the game asks the console for. Nobody has listened to the game against a console |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | Both cards work: a game saved, then loaded after restarting |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The five languages of the disc are in the first menu. English was played; French, German, Spanish and Italian are not tested |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The five languages of the disc are in the first menu, and each was tried: Atrus's note, the options book, a save and its reload. Longer play was in English |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
