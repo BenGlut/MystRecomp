@@ -1,5 +1,3 @@
-Not released yet. The release workflow stops while this line is here: TO CHECK
-
 Myst for the PlayStation (Europe (PAL), SLES-00218), running as a native program. First version.
 
 - You build it from your own disc image (.cue and .bin). No game data is included.

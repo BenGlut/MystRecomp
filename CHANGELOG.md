@@ -2,12 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.1.0 - not released
+## 0.1.0 - first version
 
-TO CHECK: the lines below are not all proven on a kit yet.
-
-- First version: the European (PAL) disc SLES-00218, built from your own disc image, with its five languages in the first menu.
+- The European (PAL) disc SLES-00218, built from your own disc image, with its five languages in the first menu.
 - Its own icon.
+- Nothing is recorded unless you turn it on in Mods ("Playable Replays" is off).
 - The free OpenBIOS is built in. The game started on a black screen with it; the engine now refuses the same empty-address
   writes as the console's BIOS does.
+- Views of the island lost their lower half while birds flew over them; they stay whole now (engine).
 - The computer's mouse can stand in for a PlayStation Mouse (chosen in the launcher; not tried yet).
+- The HD textures switch is hidden: this game has no HD textures yet.

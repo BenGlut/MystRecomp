@@ -28,6 +28,18 @@
 - The pointer is at 0x80070C34 (x) and 0x80070C36 (y), in the game's 544x332 view; the picture shown is 640x480.
 - Select opens the options book (Load Game, Save Game, transitions, sounds); Start pauses. A save asks for a block, then a name.
 - A new view appears strip by strip while it is read from the disc; `tools/run/route.py` waits for the picture to stand still.
+- The opening film is quiet on purpose: the game sets the sound chip's CD input to 12544 of 32768 (effective volume, reverb off),
+  -8.34 dB. Measured on the Mac mini: the port's output matches the disc's own sound track of INTRO.STR at -8.3 dB (fit 1.00 over 51 s).
+- Load and save screens: two memory cards, left (`card1.mcd`) and right (`card2.mcd`). The game first writes "No Memory Card" on
+  both, then draws the free blocks over the text; on the left some letters stay visible between the blocks. PCSX-Redux does the same
+  with the same disc, so it is the game's own drawing. A game saved on either card loads after a restart (measured on the
+  Mac mini).
+- Save Game is crossed out on the first linking book (also in PCSX-Redux).
+- After "Yes" on a load, the card number changes a few seconds before the load screen goes away: a script waits on the picture, not
+  on the number (`load()` in `tools/run/route.py`).
+- Views with flying birds: the game shows a 24-bit still, then decodes small strips of it. psxrecomp blacked out the rest of the still
+  as if it were an old movie frame; fixed in the engine (f34462d4). Measured on the dock: whole about 6 s after the view changes, as in
+  PCSX-Redux.
 
 ## Pictures on the disc (for HD, version 0.2.0)
 

@@ -5,8 +5,6 @@
   Its five languages, no BIOS to find. Built from <i>your own</i> disc.
 </p>
 
-TO CHECK: the film and the top of the page (buttons, moving picture, icons) are not made yet.
-
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data
 > from the disc. The game is built on your computer from your disc image.
@@ -23,16 +21,22 @@ TO CHECK: the film and the top of the page (buttons, moving picture, icons) are 
 
 ## What it looks like
 
-TO CHECK: six pictures of this port (language menu, the linking book, the dock, the library path, Atrus's note, the options book).
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/language.jpg" alt="The first menu: the game's five languages"> | <img src="docs/screenshots/linking-book.jpg" alt="The linking book that leads to the island"> | <img src="docs/screenshots/dock.jpg" alt="The dock, the first view of the island"> |
+| <img src="docs/screenshots/library.jpg" alt="The wooden path to the library"> | <img src="docs/screenshots/note.jpg" alt="Atrus's note to Catherine"> | <img src="docs/screenshots/shelves.jpg" alt="The bookshelf of the library"> |
+
+<p align="center"><sub>Pictures from this port, at the original resolution.</sub></p>
 
 ## What works
 
 | | |
 |---|---|
-| **Played** | TO CHECK. So far a script has chosen English, opened the linking book, walked from the dock to the library, opened and closed Atrus's note and saved on the memory card. The rest of the game is not tested |
-| **Speed** | TO CHECK: not measured over a long run |
-| **Sound** | TO CHECK: the sound is produced; it was not listened to against a console |
-| **Memory card** | TO CHECK: a game was saved; loading it after a restart is not proven yet |
+| **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, the library up to a book on its shelf, a save and its reload after a restart, the opening film to its end. All driven by a script on the macOS kit. The rest of the game is not played |
+| **Speed** | The original speed of the European disc: 49.75 pictures a second measured over 20 minutes on a Mac mini M4, without a sound gap |
+| **Memory** | The game takes about 0.6 GB while you play (Mac mini M4); building it takes up to 0.7 GB (MacBook M1) |
+| **Sound** | The opening film's sound matches the disc's own track, at the low level the game asks the console for. Nobody has listened to the game against a console |
+| **Memory card** | Both cards work: a game saved, then loaded after restarting |
 | **Languages** | The five languages of the disc are in the first menu. English was played; French, German, Spanish and Italian are not tested |
 | **BIOS** | None to find: the free OpenBIOS is built in |
 
@@ -47,7 +51,7 @@ and a mouse are not tested. Tell us how far you get: open an issue with your sys
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| TO CHECK | TO CHECK | TO CHECK |
+| Set up from the disc and played by a script | Built; its setup window starts on a test machine. Not played | Built. Not played |
 
 All three are on the latest release page. Unzip yours into a folder of its own, for example `Documents/Myst`.
 
@@ -78,13 +82,13 @@ brew install cmake ninja python
 
 1. In the folder you unzipped, open **`Myst`** (`Myst.exe` on Windows).
 2. In the setup window, click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
-3. Click **Generate & rebuild…** and wait. TO CHECK: time and size.
+3. Click **Generate & rebuild…** and wait: 2 to 4 minutes on a Mac mini M4. Keep 1.5 GB of disk free.
 4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
 
 In the game's first menu, move the hand onto your language and press **Cross** (`X` on the keyboard).
 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
-settings in the setup window. Keep a copy of them before you change version.
+settings in the setup window. Keep a copy of them before you change version. Nothing else is recorded unless you turn it on in the launcher's **Mods** page.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
@@ -103,6 +107,8 @@ The buttons of the original pad, on the keyboard:
 | Cross | `X` | Walk, turn, take, choose |
 | Select | Right `Shift` | The options book: load, save, sounds, transitions |
 | Start | `Enter` | Pause |
+
+**Save Game** is crossed out while you are on the first book: go to the island first.
 
 The game also reads a PlayStation Mouse, and the launcher offers one driven by your computer's mouse (not tested yet). Every
 key can be changed in the launcher's **Controller** page.
@@ -130,9 +136,10 @@ Python is too old: it must be 3.11 or newer, and the one that comes with macOS i
 </details>
 
 <details>
-<summary><b>"Save Game" says "No Memory Card"</b></summary>
+<summary><b>The save screen says "No Memory Card"</b></summary>
 
-The game takes a few seconds to look at the memory cards. Wait for the empty blocks to appear, then pick one.
+The game takes a few seconds to look at the two memory cards; wait for the blocks to appear. On the left, some letters of
+"No Memory Card" stay behind the blocks, as in the original: pick a block, the card is there.
 </details>
 
 <details>

@@ -27,22 +27,41 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
-memory = ""
-measured_on = ""
+time = "2 to 4 minutes"
+memory = "up to 0.7 GB"
+measured_on = "Mac mini M4 (time), MacBook M1 (memory), 16 GB"
 
 [systems]
-macos = "not tested"
-windows = "not tested"
-linux = "not tested"
+macos = "built"
+windows = "built"
+linux = "built"
 
 [[status]]
-area = "Start, language menu, island"
-state = "Played by a script on macOS (Apple Silicon), from a source build: English, the linking book, the dock, the library path, Atrus's note, a save on the memory card"
+area = "Start, language menu, island, library"
+state = "Driven by a script on the macOS kit (Apple Silicon): English, the linking book, the dock and its switch, the path to the library, Atrus's note, the library up to a book on its shelf, save and reload"
 
 [[status]]
-area = "The rest of the game, other languages, mouse, real controller, Windows, Linux"
+area = "Films and sound"
+state = "Opening film played to its end by a script; its sound matches the disc's track. Not listened to by a person"
+
+[[status]]
+area = "The rest of the game, other languages, mouse, real controller, play on Windows and Linux"
 state = "Not tested yet"
 
 [[known_issues]]
-text = "No kit to download yet."
+text = "Only a script has played it: no person has played it yet."
+
+[[known_issues]]
+text = "French, German, Spanish and Italian are in the first menu but not tested."
+
+[[known_issues]]
+text = "The Ages beyond the island have not been played."
+
+[[known_issues]]
+text = "No HD textures yet."
+
+[[known_issues]]
+text = "On the save screen, some letters of \"No Memory Card\" stay behind the blocks on the left, as in the original."
+
+[[known_issues]]
+text = "The mouse and a real controller are not tested."

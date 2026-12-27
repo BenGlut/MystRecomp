@@ -5,13 +5,14 @@
   switch  the marker switch on the dock thrown: a picture before and after
   intro   the logos and the opening film played to the end, nothing pressed; their sound in logs/intro.wav
   explore after save: the save loaded, then forward from the library path, a picture and the card number after each step
-  soak    after save: for 30 minutes, the save loaded, the note opened and closed, the view turned and turned back. Fails under 49
+  soak    after save: for 30 minutes, the note opened and closed, a few views visited, the save loaded again. Fails under 49
           pictures a second over the whole run, on a sound gap or on code nobody translated
 tools/run/run.sh build-release tools/run/route.py save   (then the same with load)"""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
 from myst import *
+import steps
 
 BOOK, NOTE_VIEW, NOTE = 9002, 8079, 25971     # the Myst linking book, the path where the note lies, the note held open
 WAY = [(365, 105, 8336), (255, 215, 2737), (140, 205, 5026), (265, 140, 6798),        # the panel in the book, the dock, the stairs
@@ -44,7 +45,7 @@ def go(x, y, want, what, limit=60):
     arrive(want, what, limit)
 
 def english():
-    reach('menu', lambda: card() == MENU, keys='CROSS START', limit=90); frames(100)
+    reach('menu', lambda: card() == MENU, keys='CROSS START', limit=90); frames(500); shot('language')
     for y in (38, 32, 44, 26):                                                         # ENGLISH; the hand may stop a few units off
         click(91, y)
         if moved(MENU, 8): return
@@ -100,10 +101,21 @@ def intro():
     print(f'intro: cards {seen}, {time.time() - t0:.0f} s')
 
 def load():
-    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); click(*SLOT); frames(300); shot('load-ask')
+    """Loads the save. The card number changes before the load screen is gone, so the end is read on the picture."""
+    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); click(*SLOT); frames(300); asked = pixels(shot('load-ask'))
+    f0, t0 = frame(), time.time()
+    def gone(limit):
+        end = time.time() + limit
+        while time.time() < end:
+            look = pixels(shot('look')); steps._n -= 1
+            if not same(asked, look, 0.3) and card() == NOTE_VIEW: return True
+            frames(25)
+        return False
     for dx, dy in ((0, 0), (8, -6), (-8, 6)):                                          # Yes answers over part of its picture only
-        before = card(); point(YES[0] + dx, YES[1] + dy); press('CROSS', hold=12)
-        if moved(before, 20): break
+        point(YES[0] + dx, YES[1] + dy); press('CROSS', hold=12)
+        if gone(60): break
+    else: fail(f'the load screen stays: card {card()}')
+    say(f'load: the view shows {frame() - f0} pictures of the game ({time.time() - t0:.1f} s) after Yes')
     arrive(NOTE_VIEW, 'loaded', limit=90)
 
 def underruns(): return call('audio_stats').get('out', {}).get('underruns') or 0
@@ -120,22 +132,28 @@ def explore():
     for i, (x, y) in enumerate(((272, 150), (272, 150), (272, 170), (272, 150), (272, 150))):
         click(x, y); frames(600); settle(); say(f'step {i}: card {card()}'); shot(f'explore{i}-{card()}')
 
+TOUR = ((525, 3604), (20, 9960), (525, 10238), (20, 9960))                             # from the library path: x of the click, card reached
+
 def soak(minutes):
-    load(); gaps = underruns(); t0 = mark = time.time(); f0 = fm = frame(); laps = 0; reloads = []; views = set()
+    load(); gaps = underruns(); t0 = mark = time.time(); f0 = fm = frame(); laps = 0; off = []; views = set()
     while time.time() - t0 < minutes * 60:
         click(402, 297)
         if wait(NOTE): views.add(NOTE); frames(100); press('CROSS')
+        else: off.append((laps, 'note', card()))
         wait(NOTE_VIEW)
-        click(525, 170); frames(400); views.add(card()); click(20, 170); frames(400)    # the view turned, and turned back
-        if card() != NOTE_VIEW: reloads.append((laps, card())); load()
-        elif laps % 4 == 3: load()
-        laps += 1
+        for x, want in TOUR:
+            click(x, 170)
+            if not wait(want): off.append((laps, want, card()))
+            frames(300); views.add(card())
+        load(); laps += 1
         if time.time() - mark >= 60:
             say(f'lap {laps}: {(frame() - fm) / (time.time() - mark):.2f} pictures a second, card {card()}, sound gaps {underruns() - gaps}')
             mark, fm = time.time(), frame()
-        if len(reloads) > 8: fail(f'the loop keeps losing its way: {reloads}')
+        if len(off) > 8: fail(f'the loop keeps losing its way: {off}')
     rate = (frame() - f0) / (time.time() - t0); shot('soak-end')
-    print(f'soak: {(time.time() - t0) / 60:.1f} minutes, {laps} laps, {rate:.2f} pictures a second, sound gaps {underruns() - gaps}, views {sorted(views)}, off the path {reloads}')
+    a = call('audio_stats'); host = next(t for t in a['taps'] if t['name'] == 'host')
+    print(f'soak: {(time.time() - t0) / 60:.1f} minutes, {laps} laps, {rate:.2f} pictures a second, sound gaps {underruns() - gaps}, views {sorted(views)}, off the path {off}')
+    print(f'sound: host {host["frames"]} frames = {host["frames"] / 44100:.1f} s, audible {host["audible"]}; overflow drops {a.get("out", {}).get("overflow_drops")}')
     report()
     if rate < 49 or underruns() > gaps: fail('too slow or a sound gap')
 

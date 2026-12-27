@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
-"""film.py <folder>: 30 seconds along PATH from the linking book, one picture for every picture the game makes (f0000.png and up, 640x480),
+"""film.py <folder> [main|library|page]: 30 seconds along one of TAKES, one picture for every picture the game makes (f0000.png and up, 640x480),
 its sound (sound.wav) and take.txt. The path is played once picture by picture with its buttons noted, then played again from the same save
-state at a stretch for the sound. Start it through run.sh with PSX_X_DEBUG_PAUSE=1 (the step commands)."""
+state at a stretch for the sound. Start it through run.sh with PSX_X_DEBUG_PAUSE=1 (the step commands).
+main starts at the linking book; library and page load the save of `route.py save` and walk, unfilmed, to where they begin."""
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbg
 from route import *
 
 SECONDS = 30; NEED = SECONDS * 50
-# ('click', x, y, card to wait for or None, pictures to stay after it)
-PATH = [('click', 365, 105, 8336, 150), ('click', 255, 215, 2737, 150), ('click', 365, 208, None, 200), ('click', 140, 205, 5026, 150),
-        ('click', 265, 140, 6798, 100), ('click', 265, 215, 7516, 100), ('click', 515, 150, 7902, 100), ('click', 255, 222, NOTE_VIEW, 150),
-        ('click', 402, 297, NOTE, 200)]
+# (x, y, card to wait for or None, pictures to stay after it)
+TO_SHELF = [(272, 150, 3604, 0), (195, 131, 9960, 0), (470, 160, 11521, 0), (272, 150, 46094, 0), (272, 140, 46439, 0), (272, 140, 48883, 0),
+            (209, 245, 48938, 0)]
+TAKES = {                                      # name: (load the save first, the way walked before filming, the filmed path)
+    'main': (False, [], [(365, 105, 8336, 150), (255, 215, 2737, 150), (365, 208, None, 200), (140, 205, 5026, 150),
+                         (265, 140, 6798, 100), (265, 215, 7516, 100)]),
+    'library': (True, [(272, 150, 3604, 0), (195, 131, 9960, 0)],                                   # up to the door and in
+                [(470, 160, 11521, 50), (272, 150, 46094, 50), (272, 140, 46439, 50), (272, 140, 48883, 200)]),
+    'page': (True, TO_SHELF + [(212, 51, 74269, 0)],                                               # the green journal, two pages
+             [(270, 220, 74738, 150), (430, 240, None, 250), (430, 240, None, 400)]),
+}
 
 def state(op):
     r = call('savestate', slot=4, op=op)
@@ -34,14 +42,19 @@ def stepping(cmd, **kw):
             pictures += 1
     return {'ok': True}
 
-start(); card0 = card()
+TAKE = sys.argv[2] if len(sys.argv) > 2 else 'main'
+loads, way, PATH = TAKES[TAKE]
+start()
+if loads: load()
+for x, y, want, _ in way: go(x, y, want, f'way{want}')
+card0 = card()
 r = call('pause')
 if not r.get('ok'): fail(f'no pause (PSX_X_DEBUG_PAUSE=1 is missing): {r}')
 dbg.STEPPED = True; dbg.call = stepping
 state('save')
 dbg.trace = []; filming = True
 reached = []
-for _, x, y, want, stay in PATH:
+for x, y, want, stay in PATH:
     if pictures >= NEED: break
     before = card(); click(x, y)
     if want is not None and before != want and not moved(before, 40): click(x, y - 12)      # the hand stopped just off the spot
