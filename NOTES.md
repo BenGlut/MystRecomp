@@ -39,6 +39,11 @@
   pictures of the game (the first one, from the linking book, 516), 0 untranslated calls, 0 underruns. Sound given to the device:
   82,304,000 samples (1,866 s of a run of about 1,990 s); 4,870,286 dropped as overflow, the silent device reading a little slowly.
   The game's memory went up to 682 MB; a kit's generate and rebuild up to 701 MB (MacBook M1).
+- The four other languages (2026-12-27, engine da4b3d6a, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
+  and Italian the note held open, the options book and the save and load screens are in that language; a game saved on the right
+  card loads after a restart; 0 untranslated calls, 0 underruns. Not tried: the books, the films' sound and the other Ages in them.
+- Views are not textures: each one is sent to the screen as 24-bit pixels copied into video memory (no drawing command at all),
+  and the dissolve between two views reads the screen back. The HD texture packs of the engine cannot replace them.
 - After "Yes" on a load, the card number changes a few seconds before the load screen goes away: a script waits on the picture, not
   on the number (`load()` in `tools/run/route.py`).
 - Views with flying birds: the game shows a 24-bit still, then decodes small strips of it. psxrecomp blacked out the rest of the still
