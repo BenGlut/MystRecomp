@@ -86,7 +86,7 @@ text = "Of the Ages beyond the island, a script has walked in the first one (Sto
 text = "HD Views: moving pictures (animations, films) keep their original definition, and conifers can look painted and book spines a little wavy."
 
 [[known_issues]]
-text = "HD Views: after a save state is loaded (not the game's own Save Game), the view keeps its original definition until you move."
+text = "HD Views: after loading a save state made with 0.5.0 or older, the view keeps its original definition until you move."
 
 [[known_issues]]
 text = "On the save screen, some letters of \"No Memory Card\" stay behind the blocks on the left, as in the original."

@@ -95,12 +95,10 @@
 - A full view is 544 or 543 dots wide. The two 543 ones (entries 1386 and 1387) are Atrus's note to Catherine in Italian, over two
   backgrounds: they are stored and decoded as 544 x 336 like every view. A tool that keeps only 544 leaves them out; the engine's
   `missed_pictures` then counts 1 on the note (2026-12-27). The pack has 2016 views.
-- A save state restores video memory without the words that were sent to the MDEC: after one is loaded the view is drawn without
-  the pack until the game decodes the next one (measured 2026-12-28; a memory card save has no such effect). Not repaired: it would
-  be a change in the framework's `gpu_still_hd`.
-- `!SMN` streams with pictures: 132, 54,436 small pictures, none the size of the screen. They are not in the pack: a moving
-  rectangle keeps the disc's picture inside an HD view. In a book page that is a framed picture; over a room or a model the edge of the
-  rectangle can be seen (the disc's compression blocks stay inside it).
+- A save state restores video memory without the words that were sent to the MDEC, and the MDEC keeps neither input nor output
+  after a decode. Since 0.6.0 a state made with HD Views holds the newest picture (its key and original dots, section `STHD`,
+  about 0.3 MB more): measured 2026-12-28 on an Apple M6, a view is 99.9 % in HD right after its state is loaded (0.3 % before).
+  A state made with 0.5.0 or older still loads, without the picture until the next view.
 
 ## Existing work
 

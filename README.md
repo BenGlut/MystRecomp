@@ -178,7 +178,8 @@ What it does not do:
 
 - **Moving pictures keep their original definition**: the animations and the films. Where an animation plays over a view, its
   rectangle looks softer than the view around it.
-- **After a save state is loaded** (not the game's own Save Game), the view keeps its original definition until you move.
+- **A save state made with 0.5.0 or older** does not hold the picture: after loading one, the view keeps its original definition
+  until you move.
 - The AI does not know the artwork: conifers can look painted, and the spines of books a little wavy.
 
 ## Controls
