@@ -17,6 +17,8 @@ out_dir = "disc"
 bin_name = "Myst (Europe) (En,Fr,De,Es,It).bin"
 cue_name = "Myst (Europe) (En,Fr,De,Es,It).cue"
 boot_exe = "SLES_002.18"
+# another pressing of the disc with the same game program is accepted
+known_boot_sha256 = ["4cce8fbe2e9bd4b5daffe065fb79004816bad562ead92f28e9187c6786722179"]
 known_sizes = [658997472]
 known_md5 = [
   "0b2076c28aef258bea37a04a24e06fd6",

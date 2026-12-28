@@ -2,6 +2,18 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 - an update always rebuilds the whole game
+
+- **Updating:** Generate & rebuild now compiles everything again. Before, over a game that had been installed after the new kit
+  was made, the old program could stay although the window said it was done.
+- An update also works in a folder that was moved or renamed after the installation.
+- Another pressing of the European disc with the same game program is accepted by the setup window.
+- Framework: `63ee6e9c` of the branch shared with the other ports, plus the drawing of HD views (`4e098b8d`). It also brings a
+  repair of a short sound gap that could happen the first time a part of a game was played on a Mac (never seen in Myst), and of
+  two text functions of the free BIOS. A save state made with 0.3.0 still loads.
+- Measured with HD Views on and off: speed, memory and sound (`NOTES.md`). A script reached Stoneship, the first Age beyond the
+  island.
+
 ## 0.3.0 - HD views from your disc
 
 - New in **Mods**: "HD Views (from your disc)", off by default. Every full view of the disc, four times larger, made once on your

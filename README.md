@@ -152,8 +152,7 @@ Your saves are the memory card files in the folder you unzipped: in **`saves`**,
 settings in the setup window. Keep a copy of them before you change version. Nothing else is recorded unless you turn it on in the launcher's **Mods** page.
 
 **To update:** close the game, unzip the new kit over the same folder and replace the files, then open **`Myst`**: the window names the version it
-found. Click **Generate & rebuild…** again; your saves, settings and mods stay. **If you moved or renamed the folder after the
-installation, unzip into a new one**, build there, then copy your memory cards from the old folder.
+found. Click **Generate & rebuild…** again: it compiles the whole game again, a few minutes. Your saves, settings, mods and HD views stay.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
