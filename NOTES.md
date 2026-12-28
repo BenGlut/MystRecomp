@@ -44,6 +44,10 @@
   pictures a second both ways (engine of 0.3.0: 49.99 fields a second, as the console), 8.6 to 9.1 ms of processor a picture both
   ways, under 300 interpreted instructions a picture, no sound gap (`bridge-pull`, the silent device read 0.95 of the run with HD, 0.93
   without). Memory up to 296 MB with HD Views, 186 MB without. Not measured: a long session, the Ages, a MacBook M1.
+- Update 0.3.0 to 0.4.0 (commit 071b391, the macOS kit built on a Mac mini, tried on an Apple M6 Mac, 2026-12-28): the kit
+  unzipped over a 0.3.0 install that had been moved to another folder. Generate & rebuild took 202 s, no interpreted warning.
+  Saves, settings, mods and the HD views (2016 of 2016) unchanged; the 0.3.0 card save and save state slot 1 load. The rebuilt
+  program has the same code size, symbol names and code generator hash as a fresh set-up of the same zip.
 - The four other languages (2026-12-27, engines da4b3d6a and 64014b5e, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
   and Italian the note held open, the options book and the save and load screens are in that language; a game saved on the right
   card loads after a restart; 0 untranslated calls, 0 underruns. Not tried: the books, the films' sound and the other Ages in them.
