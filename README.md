@@ -81,7 +81,7 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. In French, German, Spanish and Italian: the note, the options book, a save and its reload. All driven by a script on macOS. The rest of the game is not played |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. By a second script, from a new start: the three pillar symbols that raise the ship, the book in its cabin and six views of Stoneship, the first Age beyond the island (English). In French, German, Spanish and Italian: the note, the options book, a save and its reload. All driven by a script on macOS. The rest of the game is not played |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc: 49.75 pictures a second measured over 30 minutes on a Mac mini M4, without a sound gap |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | The game takes up to 0.7 GB while you play (Mac mini M4); building it takes up to 0.7 GB (MacBook M1) |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | The opening film's sound matches the disc's own track, at the low level the game asks the console for. Nobody has listened to the game against a console |
@@ -179,6 +179,7 @@ What it does not do:
 
 - **Moving pictures keep their original definition**: the animations and the films. Where an animation plays over a view, its
   rectangle looks softer than the view around it.
+- **After a save state is loaded** (not the game's own Save Game), the view keeps its original definition until you move.
 - The AI does not know the artwork: conifers can look painted, and the spines of books a little wavy.
 
 ## Controls

@@ -1,9 +1,13 @@
 {
  "version": "0.3.0",
- "where": "0.3.0 macOS kit (built from 836d337) on an Apple M6 Mac, OpenGL, the 2016 views made by the kit from the disc, 2026-12-27; a script played the English, French, German, Italian and Spanish starts, the language menu, the options book, the views of the island, Atrus's note and a journal in the library.",
+ "where": "0.3.0 macOS kit (built from 836d337) on an Apple M6 Mac, OpenGL, the 2016 views made by the kit from the disc, 2026-12-27; a script played the English, French, German, Italian and Spanish starts, the language menu, the options book, the views of the island, Atrus's note and a journal in the library. On 2026-12-28, with the same kit installed on an Apple M6 Mac, another script went on from a new start to Stoneship, the first Age beyond the island, and looked at six of its views (English).",
  "counter": "hd_dots",
  "counted": "In each frame it presents, the running game counts the dots of the screen that it replaced with the HD picture; a dot is replaced only while it still equals the picture of the disc. Each scene is [dots shown in HD, dots of the views looked at].",
  "scenes": {
+  "first age (stoneship) english": [
+   1586322,
+   1630368
+  ],
   "island english": [
    1975109,
    1992672

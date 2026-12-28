@@ -70,6 +70,9 @@
 - A full view is 544 or 543 dots wide. The two 543 ones (entries 1386 and 1387) are Atrus's note to Catherine in Italian, over two
   backgrounds: they are stored and decoded as 544 x 336 like every view. A tool that keeps only 544 leaves them out; the engine's
   `missed_pictures` then counts 1 on the note (2026-12-27). The pack has 2016 views.
+- A save state restores video memory without the words that were sent to the MDEC: after one is loaded the view is drawn without
+  the pack until the game decodes the next one (measured 2026-12-28; a memory card save has no such effect). Not repaired: it would
+  be a change in the framework's `gpu_still_hd`.
 - `!SMN` streams with pictures: 132, 54,436 small pictures, none the size of the screen. They are not in the pack: a moving
   rectangle keeps the disc's picture inside an HD view. In a book page that is a framed picture; over a room or a model the edge of the
   rectangle can be seen (the disc's compression blocks stay inside it).
@@ -93,6 +96,10 @@ tools/heavy_lock.sh myst-first tools/run/run.sh build-release tools/run/first_ru
 The routes of `tools/run/route.py` wait on the card number in memory, so they do not depend on the machine's speed: `save` (the island,
 Atrus's note, a save), `load` (the same save after a restart), `switch`, `intro` (the opening, with its sound recorded), `explore` and
 `soak` (30 minutes). `load`, `explore` and `soak` need the card that `save` wrote.
+
+`tools/run/age.py` goes from the boot to Stoneship, the first Age beyond the island, and counts the HD part of its views: the snake,
+insect and leaf pillars by the fountain raise the ship at the dock, and the linking book is in its cabin (97.3 % of the views in HD on
+the 0.3.0 kit, Mac mini M6, 2026-12-28). `tools/run/visit.py` keeps the game open and walks it order by order, to find a new way.
 
 ```bash
 tools/heavy_lock.sh myst-route tools/run/run.sh build-release tools/run/route.py save
