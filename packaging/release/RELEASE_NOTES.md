@@ -17,7 +17,15 @@ larger on your computer, once. It needs OpenGL and a graphics card with Metal or
 (Apple M6) to 38 minutes (MacBook M1). Animations and films keep their original definition. After a save state is loaded, the view
 keeps the disc's definition until you move.
 
-**Tested:** TO CHECK
+**Tested** with the macOS kit on Apple silicon, by a script; no person played it:
+
+- unzipped over a 0.3.0 installation that had been moved to another folder (Apple M6): the game rebuilt in 3½ minutes, saves,
+  settings, mods and HD views stayed, and a 0.3.0 card save and save state load;
+- with HD Views on, after the same update (Mac mini M4): 30 minutes at 50 pictures a second without a sound gap on a stand-in sound
+  device, then 9 minutes more on the Mac's own sound output, volume at zero, without one.
+
+**Not tested:** play on Windows and Linux (those kits are built and checked, not played), a controller or a mouse, the other pressing
+of the disc, an update from 0.2.0.
 
 - You build it from your own disc image (.cue and .bin). No game data is included.
 - No BIOS file to find: the free OpenBIOS is built in.

@@ -9,10 +9,16 @@ source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/sho
 export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1
 # plain pictures for the routes; NEW_PLAYER=1 keeps a new player's picture settings (speed measures)
 [ -n "$NEW_PLAYER" ] || export PSX_INTERNAL_RESOLUTION=native PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
+# SOUND=real: the computer's sound device with the volume at 0, for a count of sound gaps: the stand-in device reads at its own pace.
+if [ "$SOUND" = real ]; then
+  unset SDL_AUDIO_DRIVER SDL_AUDIODRIVER; S="$DIR/settings.toml"; rm -f logs/settings.before; [ -f "$S" ] && cp "$S" logs/settings.before
+  printf '[audio]\nvolume = 0\n' > "$S"
+fi
+restore() { [ "$SOUND" = real ] || return 0; if [ -f logs/settings.before ]; then mv logs/settings.before "$S"; else rm -f "$S"; fi; }
 listening() { lsof -nP -iTCP:4378 -sTCP:LISTEN >/dev/null 2>&1; }
 for _ in $(seq 900); do listening || break; sleep 1; done            # another run of ours may still hold the port
 listening && { echo "port 4378 is in use"; exit 1; }
-CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
+CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }; restore' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
   ( cd "$DIR" && exec ./Myst --no-launcher "$1" --game game.toml --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4378 ) > logs/game.log 2>&1 &

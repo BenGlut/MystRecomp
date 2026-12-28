@@ -48,6 +48,11 @@
   unzipped over a 0.3.0 install that had been moved to another folder. Generate & rebuild took 202 s, no interpreted warning.
   Saves, settings, mods and the HD views (2016 of 2016) unchanged; the 0.3.0 card save and save state slot 1 load. The rebuilt
   program has the same code size, symbol names and code generator hash as a fresh set-up of the same zip.
+- 30 minutes with HD Views on, 0.4.0 (kit of commit 071b391 rebuilt over the public 0.3.0 install, Mac mini M4, a new player's
+  settings, compile cache emptied, 2026-12-28): 32.8 minutes, 11 loads, 49.99 pictures a second, no sound gap, 0 untranslated
+  calls, no HD view missed or failed. Silent stand-in device: it read 0.93 of the run and the rest was dropped as overflow, so it
+  could hide a gap. Again for 8.8 minutes on the real device at volume 0 (`SOUND=real` in `tools/run/run.sh`): 49.98 pictures a
+  second, the device read 1.000 of the run, `bridge-pull`, no gap, no overflow drop.
 - The four other languages (2026-12-27, engines da4b3d6a and 64014b5e, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
   and Italian the note held open, the options book and the save and load screens are in that language; a game saved on the right
   card loads after a restart; 0 untranslated calls, 0 underruns. Not tried: the books, the films' sound and the other Ages in them.
