@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.5.0 - newer common engine
+
+- **Updating:** click **Generate & rebuild** again; it compiles the whole game again. Saves, settings, mods and HD views stay.
+- Framework: `042dc5e4` of the branch shared with the other ports, plus the drawing of HD views (`8a0ba520`).
+
 ## 0.4.0 - an update always rebuilds the whole game
 
 - **Updating:** Generate & rebuild now compiles everything again. Before, over a game that had been installed after the new kit
