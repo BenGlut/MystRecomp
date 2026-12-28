@@ -39,6 +39,11 @@
   pictures of the game (the first one, from the linking book, 516), 0 untranslated calls, 0 underruns. Sound given to the device:
   82,304,000 samples (1,866 s of a run of about 1,990 s); 4,870,286 dropped as overflow, the silent device reading a little slowly.
   The game's memory went up to 682 MB; a kit's generate and rebuild up to 701 MB (MacBook M1).
+- HD Views on and off, the public 0.3.0 macOS kit, a new player's settings, Mac mini M4, `tools/run/speed.py`, 2026-12-28: opening,
+  linking book, dock, library front, turning, library and a journal page, 15 s each, pointer at rest and moving. 49.9 to 50.0
+  pictures a second both ways (engine of 0.3.0: 49.99 fields a second, as the console), 8.6 to 9.1 ms of processor a picture both
+  ways, under 300 interpreted instructions a picture, no sound gap (`bridge-pull`, the silent device read 0.95 of the run with HD, 0.93
+  without). Memory up to 296 MB with HD Views, 186 MB without. Not measured: a long session, the Ages, a MacBook M1.
 - The four other languages (2026-12-27, engines da4b3d6a and 64014b5e, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
   and Italian the note held open, the options book and the save and load screens are in that language; a game saved on the right
   card loads after a restart; 0 untranslated calls, 0 underruns. Not tried: the books, the films' sound and the other Ages in them.
