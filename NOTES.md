@@ -53,6 +53,17 @@
   calls, no HD view missed or failed. Silent stand-in device: it read 0.93 of the run and the rest was dropped as overflow, so it
   could hide a gap. Again for 8.8 minutes on the real device at volume 0 (`SOUND=real` in `tools/run/run.sh`): 49.98 pictures a
   second, the device read 1.000 of the run, `bridge-pull`, no gap, no overflow drop.
+- Update 0.4.0 to 0.5.0 (commit 1315728, the macOS kit built on a Mac mini, tried on an Apple M6 Mac, 2026-12-28): the kit
+  unzipped over the 0.4.0 install. Generate & rebuild took 116 s, no interpreted warning. Saves, settings, mods and the HD views
+  (2016 of 2016) unchanged; the 0.3.0 save state slot 1 loads. Same code size, symbol names and code generator hash as a fresh
+  set-up of the same zip. PLAY clicked in the launcher: 50.00 pictures a second, HD Views on.
+- 30 minutes with HD Views on, that install, a new player's settings, compile cache emptied, real sound device at volume 0
+  (Apple M6, 2026-12-28): 31.7 minutes, 11 loads, 49.99 pictures a second, the device read 1.000 of the run, `bridge-pull`, no
+  gap, no overflow drop, 0 untranslated calls, no HD view missed or failed.
+- Stoneship, that install (`tools/run/age.py save` then `load`, English, 2026-12-28): 35 looks at 27 views, 99.0 % of their dots
+  in HD, no view missed or failed, no sound gap, 0 untranslated calls; Save Game in the Age, then its load after a restart.
+- On the save and load screens the pointer can stop 8 units off the point a script asks for, outside the block: `slot()` in
+  `tools/run/route.py` clicks until the box opens.
 - The four other languages (2026-12-27, engines da4b3d6a and 64014b5e, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
   and Italian the note held open, the options book and the save and load screens are in that language; a game saved on the right
   card loads after a restart; 0 untranslated calls, 0 underruns. Not tried: the books, the films' sound and the other Ages in them.
@@ -112,8 +123,8 @@ Atrus's note, a save), `load` (the same save after a restart), `switch`, `intro`
 `soak` (30 minutes). `load`, `explore` and `soak` need the card that `save` wrote.
 
 `tools/run/age.py` goes from the boot to Stoneship, the first Age beyond the island, and counts the HD part of its views: the snake,
-insect and leaf pillars by the fountain raise the ship at the dock, and the linking book is in its cabin (97.3 % of the views in HD on
-the 0.3.0 kit, Mac mini M6, 2026-12-28). `tools/run/visit.py` keeps the game open and walks it order by order, to find a new way.
+insect and leaf pillars by the fountain raise the ship at the dock, and the linking book is in its cabin. `save` walks
+to the telescope and saves there; `load` starts the game again, loads that save and walks on (both need the same memory cards). `tools/run/visit.py` keeps the game open and walks it order by order, to find a new way.
 
 ```bash
 tools/heavy_lock.sh myst-route tools/run/run.sh build-release tools/run/route.py save

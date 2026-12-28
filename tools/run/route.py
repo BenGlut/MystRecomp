@@ -18,7 +18,7 @@ BOOK, NOTE_VIEW, NOTE = 9002, 8079, 25971     # the Myst linking book, the path 
 WAY = [(365, 105, 8336), (255, 215, 2737), (140, 205, 5026), (265, 140, 6798),        # the panel in the book, the dock, the stairs
        (265, 215, 7516), (515, 150, 7902), (255, 222, NOTE_VIEW)]                     # past the tower, up to the library path
 LOAD_GAME, SAVE_GAME, BACK = (342, 88), (336, 128), (353, 268)                        # lines of the options book
-SLOT, OK = (328, 65), (180, 290)                                                      # SLOT: the first block of the right-hand card
+SLOT, OK = (328, 73), (180, 290)                                                      # SLOT: the first block of the right-hand card
 YES = (183, 254)                                                                      # "Load : MYST A": Yes
 SWITCH = (365, 208)                                                                   # the lever on top of the box at the end of the dock
 
@@ -100,15 +100,24 @@ def intro():
         print(f'{name}: {r}')
     print(f'intro: cards {seen}, {time.time() - t0:.0f} s')
 
-def load():
+def slot():
+    """A click on the first block of the right-hand card, until its box opens: the pointer stops up to 8 units off its target,
+    which can be outside the block."""
+    before = pixels(shot('blocks'))
+    for dy in (0, -12, 12, -20, 20):
+        click(SLOT[0], SLOT[1] + dy); frames(300)
+        if not same(before, pixels(shot('slot')), 0.01): return                           # a grey box over grey: 1.6 to 3 % changes
+    fail('no block of the right-hand card answers')
+
+def load(view=NOTE_VIEW):
     """Loads the save. The card number changes before the load screen is gone, so the end is read on the picture."""
-    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); click(*SLOT); frames(300); asked = pixels(shot('load-ask'))
+    options(); click(*LOAD_GAME); frames(1800); shot('load-blocks'); slot(); asked = pixels(shot('load-ask'))
     f0, t0 = frame(), time.time()
     def gone(limit):
         end = time.time() + limit
         while time.time() < end:
             look = pixels(shot('look')); steps._n -= 1
-            if not same(asked, look, 0.3) and card() == NOTE_VIEW: return True
+            if not same(asked, look, 0.3) and card() == view: return True
             frames(25)
         return False
     for dx, dy in ((0, 0), (8, -6), (-8, 6)):                                          # Yes answers over part of its picture only
@@ -116,7 +125,7 @@ def load():
         if gone(60): break
     else: fail(f'the load screen stays: card {card()}')
     say(f'load: the view shows {frame() - f0} pictures of the game ({time.time() - t0:.1f} s) after Yes')
-    arrive(NOTE_VIEW, 'loaded', limit=90)
+    arrive(view, 'loaded', limit=90)
 
 def underruns(): return call('audio_stats').get('out', {}).get('underruns') or 0
 
@@ -182,7 +191,7 @@ def main():
         press('CROSS'); arrive(NOTE_VIEW, 'note-closed')
         options(); click(*SAVE_GAME); frames(1800); shot('save-blocks')                   # the game looks at both cards first
         print('mc_status:', call('mc_status')); print('card reads:', call('card_read_summary'))
-        click(*SLOT); frames(300); shot('name')
+        slot(); shot('name')
         name_and_confirm(); shot('saved')
         click(*BACK); arrive(NOTE_VIEW, 'back')
     elif mode == 'load': load()

@@ -5,7 +5,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 ## 0.5.0 - newer common engine
 
 - **Updating:** click **Generate & rebuild** again; it compiles the whole game again. Saves, settings, mods and HD views stay.
-- Framework: `042dc5e4` of the branch shared with the other ports, plus the drawing of HD views (`8a0ba520`).
+- Framework: `042dc5e4` of the branch shared with the other ports, plus the drawing of HD views (`8a0ba520`). A save state made with 0.3.0
+  still loads.
+- A script went further in Stoneship, the first Age beyond the island: 27 different views, a Save Game there and its load after a
+  restart, 99.0 % of the dots of those views in HD. None of the Age's puzzles is solved yet.
 
 ## 0.4.0 - an update always rebuilds the whole game
 

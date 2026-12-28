@@ -3,6 +3,7 @@
 added to logs/visit/cmd:
   start          from the boot to the path by the library (route.WAY)     load      the game's save from the options
   boot           the language menu, the story passed, the linking book    q         end
+  age            from the boot to the arrival in Stoneship (age.py)
   c:x,y          click there (view dots, 544x332) and wait               p:x,y     point there
   h:x,y,n        point there and hold CROSS for n frames                 d:x,y,x2,y2  hold CROSS at x,y, move to x2,y2, let go
   k:KEY          press a key                                             w:n       wait n frames
@@ -36,6 +37,9 @@ def order(a):
         start()
         for x, y, want in WAY: go(x, y, want, f'view{want}')
     elif op == 'boot': start()
+    elif op == 'age':
+        import age
+        order('start'); age.to_stoneship()
     elif op == 'load' and not n: load()
     elif op in ('save', 'load'):
         r = call('savestate', op=op, slot=n[0]); assert r.get('ok'), r; frames(200); settle()
