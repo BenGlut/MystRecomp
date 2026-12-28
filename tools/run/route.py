@@ -120,6 +120,17 @@ def load():
 
 def underruns(): return call('audio_stats').get('out', {}).get('underruns') or 0
 
+def heard():
+    """(time, frames the sound device has read): taken twice, it says whether the sound was really taken at its normal speed."""
+    return time.time(), next(t for t in call('audio_stats')['taps'] if t['name'] == 'host')['frames']
+
+def sound_line(before):
+    """A count of sound gaps counts only when the device read the sound: `bridge-pull`, and close to one second of sound each second."""
+    after = heard(); a = call('audio_stats'); o = a.get('out', {}); rate = next(t for t in a['taps'] if t['name'] == 'host')['rate']
+    print(f'sound: device read {(after[1] - before[1]) / rate:.1f} s in a run of {after[0] - before[0]:.1f} s '
+          f'({(after[1] - before[1]) / rate / (after[0] - before[0]):.3f}), active {o.get("active")}, mode {o.get("mode")}, '
+          f'gaps {o.get("underruns")}, overflow drops {o.get("overflow_drops")}')
+
 def wait(want, limit=40):
     end = time.time() + limit
     while card() != want:
@@ -135,7 +146,7 @@ def explore():
 TOUR = ((525, 3604), (20, 9960), (525, 10238), (20, 9960))                             # from the library path: x of the click, card reached
 
 def soak(minutes):
-    load(); gaps = underruns(); t0 = mark = time.time(); f0 = fm = frame(); laps = 0; off = []; views = set()
+    load(); gaps = underruns(); t0 = mark = time.time(); f0 = fm = frame(); laps = 0; off = []; views = set(); h0 = heard()
     while time.time() - t0 < minutes * 60:
         click(402, 297)
         if wait(NOTE): views.add(NOTE); frames(100); press('CROSS')
@@ -154,7 +165,7 @@ def soak(minutes):
     a = call('audio_stats'); host = next(t for t in a['taps'] if t['name'] == 'host')
     print(f'soak: {(time.time() - t0) / 60:.1f} minutes, {laps} laps, {rate:.2f} pictures a second, sound gaps {underruns() - gaps}, views {sorted(views)}, off the path {off}')
     print(f'sound: host {host["frames"]} frames = {host["frames"] / 44100:.1f} s, audible {host["audible"]}; overflow drops {a.get("out", {}).get("overflow_drops")}')
-    report()
+    sound_line(h0); report()
     if rate < 49 or underruns() > gaps: fail('too slow or a sound gap')
 
 def main():

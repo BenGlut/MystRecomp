@@ -42,6 +42,7 @@ def scene(name, act=None):
     settle()
 
 english()
+h0 = heard()
 measure('opening film and story')                  # nothing pressed
 end = time.time() + 120
 while card() != BOOK:
@@ -67,4 +68,5 @@ w = min(ROWS, key=lambda r: r[1])
 print(f'speed: {len(ROWS)} measures of {SECONDS:.0f} s, slowest {w[0]} at {w[1]:.1f} pictures a second, '
       f'{sum(r[3] for r in ROWS)} sound gaps, up to {max(r[4] for r in ROWS)} MB, HD {w[5]}')
 for r in ROWS: print(f'| {r[0]} | {r[1]:.1f} | {r[2]:.1f} | {r[3]} | {r[4]} | {r[6]} |')
+sound_line(h0)
 print('SPEED DONE')
