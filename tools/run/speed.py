@@ -36,7 +36,7 @@ def measure(name, act=nothing):
     ROWS.append(row); say(f'{name}: {row[1]:.1f} pictures a second, {row[2]:.1f} ms of processor each, {row[3]} sound gaps, {row[4]} MB, HD {row[5]}, {row[6]} instructions interpreted each')
 
 def scene(name, act=None):
-    settle()
+    settle(); say(f'{name}: card {card()}'); shot(name.split()[0])   # which view was measured, and a picture of it
     measure(name)
     measure(f'{name}, pointer moving', act or sweep)
     settle()
