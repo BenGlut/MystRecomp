@@ -65,6 +65,10 @@
 - `tools/run/ages.py all` (`tools/run/edoc.py` reads the clicks from the game's own scripts) plays Stoneship to its end, then
   the island's puzzles up to the first view of Mechanical, Selenitic and Channelwood. Two waits matter: Stoneship's generator
   runs for under 7 minutes, and in Channelwood the match burns 30 s and the tree sinks while the pointer moves.
+- Update 0.5.0 to 0.6.0 (commit 219085b, the macOS kit built on a Mac mini, tried on an Apple M6 Mac, 2026-12-29): over a fresh set-up of
+  the 0.5.0 zip, whose program has none of the new code, with its saves and HD views. Generate & rebuild 85 s, no interpreted
+  warning; 2044 user files unchanged; the states made with 0.5.0 and 0.3.0 and the card save load; PLAY in the launcher 50.00
+  pictures a second, HD Views on; a state made after the update shows 99.9 % of the view in HD at its load (0.3 % for an older one).
 - On the save and load screens the pointer can stop 8 units off the point a script asks for, outside the block: `slot()` in
   `tools/run/route.py` clicks until the box opens.
 - The four other languages (2026-12-27, engines da4b3d6a and 64014b5e, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
@@ -100,7 +104,7 @@
   `missed_pictures` then counts 1 on the note (2026-12-27). The pack has 2016 views.
 - A save state restores video memory without the words that were sent to the MDEC, and the MDEC keeps neither input nor output
   after a decode. Since 0.6.0 a state made with HD Views holds the newest picture (its key and original dots, section `STHD`,
-  about 0.3 MB more): measured 2026-12-28 on an Apple M6, a view is 99.9 % in HD right after its state is loaded (0.3 % before).
+  about 0.3 MB more: 1.38 MB against 1.11 for the same view): measured 2026-12-28 on an Apple M6, a view is 99.9 % in HD right after its state is loaded (0.3 % before).
   A state made with 0.5.0 or older still loads, without the picture until the next view.
 
 ## Existing work
