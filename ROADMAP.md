@@ -8,6 +8,6 @@ What is decided for the Myst port, and what was seen but is not planned yet. Det
 
 ## Seen, not planned
 
-- The Ages beyond the island: a script walked, saved and loaded in Stoneship; no puzzle of an Age is solved, and the way back to Myst
-  is not tried.
+- The Ages: a script finished Stoneship and reached Mechanical, Selenitic and Channelwood; their puzzles, the last Age and the end
+  of the game are next.
 - A person has not played it yet; the mouse, a real controller, Windows and Linux are not tried.

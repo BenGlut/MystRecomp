@@ -62,6 +62,9 @@
   gap, no overflow drop, 0 untranslated calls, no HD view missed or failed.
 - Stoneship, that install (`tools/run/age.py save` then `load`, English, 2026-12-28): 35 looks at 27 views, 99.0 % of their dots
   in HD, no view missed or failed, no sound gap, 0 untranslated calls; Save Game in the Age, then its load after a restart.
+- `tools/run/ages.py all` (`tools/run/edoc.py` reads the clicks from the game's own scripts) plays Stoneship to its end, then
+  the island's puzzles up to the first view of Mechanical, Selenitic and Channelwood. Two waits matter: Stoneship's generator
+  runs for under 7 minutes, and in Channelwood the match burns 30 s and the tree sinks while the pointer moves.
 - On the save and load screens the pointer can stop 8 units off the point a script asks for, outside the block: `slot()` in
   `tools/run/route.py` clicks until the box opens.
 - The four other languages (2026-12-27, engines da4b3d6a and 64014b5e, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
