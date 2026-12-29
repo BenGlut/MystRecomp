@@ -26,7 +26,7 @@ namespace {
 
 constexpr const char* kTool = "myst_hdviews.py";
 /* The start of made.txt: VERSION in myst_hdviews.py. */
-constexpr const char* kStamp = "; made by myst_hdviews.py version=1 ";
+constexpr const char* kStamp = "; made by myst_hdviews.py version=2 ";
 #ifdef _WIN32
 constexpr const char* kStillTool = "myst-still-tool.exe";
 #else

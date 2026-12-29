@@ -7,8 +7,15 @@
  * maths after that are the engine's (runtime/src/mdec.c, from Beetle), so that the bytes are the ones on screen.
  *
  *   still_tool list   <disc.bin> <PAK sector> <MYSTG.IDX> <SLES_002.18>                 one line a full view: entry crc words height
- *   still_tool pass1  <disc.bin> <PAK sector> <MYSTG.IDX> <SLES_002.18> <work> <entry>...   work/orig/N.rgb and work/src/N.png
- *   still_tool finish <work> <out> <scale> <quality> <entry>...                         work/big/N.png -> out/N.jpg
+ *   still_tool anim   <disc.bin> <PAK sector> <MYSTG.IDX> <SLES_002.18>                 one line a frame of a small animation:
+ *                                                                                      entry sector crc words width height coded-height
+ *   still_tool pass1  <disc.bin> <PAK sector> <MYSTG.IDX> <SLES_002.18> <work> <view>...    work/orig/N.rgb and work/src/N.png
+ *   still_tool finish <work> <out> <scale> <quality> <picture>...                        work/big/N.png -> out/N.jpg
+ *
+ * A view is its entry number N. A frame of an animation is N:entry:sector for pass1 and N:width for finish.
+ *
+ * The animations are !SMN streams in the same file: one !RMN frame every few sectors, sound in between. Those of ANIM_FRAMES
+ * frames or fewer are the small moving things inside a view (a door, a lever, water); the longer ones are films and stay as they are.
  */
 #include <math.h>
 #include <stdint.h>
@@ -24,6 +31,8 @@
 
 #define VW 544                  /* a full view as the game shows it */
 #define PAD 8                   /* border repeated around it for the two passes (dualpass.PAD) */
+#define ANIM_FRAMES 200         /* a longer stream is a film */
+#define ANIM_SECTORS 60         /* more than one frame ever takes */
 
 static void die(const char *what, const char *which) { fprintf(stderr, "%s %s\n", what, which); exit(1); }
 static void *room(size_t n) { void *p = malloc(n ? n : 1); if (!p) die("out of memory", ""); return p; }
@@ -278,6 +287,70 @@ static int picture(const uint16_t *in, size_t count, int h, uint8_t *rgb) {
     return 0;
 }
 
+/* ---- the small animations ----------------------------------------------- */
+typedef struct { int w, h, cw, ch; uint32_t off, size; } Frame;
+
+/* The frame that starts at `sector` of the stream at `off` (`sectors` long), when there is one there: its size in dots and in
+ * whole macroblocks, and where its data lies (up to the next frame; sound sectors in between do no harm). */
+static int frame_at(Pak *p, uint32_t off, uint32_t sectors, uint32_t sector, Frame *f) {
+    uint8_t head[12], magic[4];
+    if (sector >= sectors) return 0;
+    pak_read(p, off + sector * 2048, head, 12);
+    if (memcmp(head, "!RMN", 4)) return 0;
+    uint32_t end = sector + 1;
+    for (; end < sectors && end < sector + ANIM_SECTORS; end++) {
+        pak_read(p, off + end * 2048, magic, 4);
+        if (!memcmp(magic, "!RMN", 4)) break;
+    }
+    f->w = head[4] | head[5] << 8; f->h = head[6] | head[7] << 8; f->cw = head[8] | head[9] << 8; f->ch = head[10] | head[11] << 8;
+    f->off = off + sector * 2048; f->size = (end - sector) * 2048;
+    return f->w >= 16 && f->h >= 16 && f->cw >= f->w && f->cw <= VW && f->ch >= f->h && f->ch <= 336 && !(f->cw % 16) && !(f->ch % 16);
+}
+
+/* The sectors of the entry when it is a stream of pictures, else 0. */
+static uint32_t stream_at(Pak *p, size_t i, uint32_t *off) {
+    uint32_t size;
+    uint8_t head[4];
+    memcpy(off, p->idx + i * 12, 4);
+    memcpy(&size, p->idx + i * 12 + 4, 4);
+    if (*off % 2048 || size < 4096) return 0;
+    pak_read(p, *off, head, 4);
+    return memcmp(head, "!SMN", 4) ? 0 : (size + 2047) / 2048;
+}
+
+/* w x h x 3 from the words of a frame. 0 = done. */
+static int frame_picture(const uint16_t *in, size_t count, const Frame *f, uint8_t *rgb) {
+    static int16_t blk[6][64];
+    size_t pos = 0;
+    for (int x = 0; x < f->cw; x += 16)
+        for (int y = 0; y < f->ch; y += 16) {
+            for (int i = 0; i < 6; i++)
+                if (!read_block(in, count, &pos, blk[i])) return 1;
+            if (x < f->w && y < f->h) colour(rgb + (y * f->w + x) * 3, f->w * 3, blk[0], blk[1], blk + 2, f->w - x, f->h - y);
+        }
+    return 0;
+}
+
+static void list_animations(Pak *p) {
+    static uint8_t rgb[VW * 336 * 3];
+    for (size_t i = 0; i < p->count; i++) {
+        uint32_t off, sectors = stream_at(p, i, &off), frames = 0;
+        uint8_t magic[4];
+        for (uint32_t s = 1; s < sectors; s++) {
+            pak_read(p, off + s * 2048, magic, 4);
+            frames += !memcmp(magic, "!RMN", 4);
+        }
+        if (!frames || frames > ANIM_FRAMES) continue;
+        for (uint32_t s = 1; s < sectors; s++) {
+            Frame f;
+            if (!frame_at(p, off, sectors, s, &f)) continue;
+            size_t count = unpack(p, f.off, f.size);
+            if (count && !frame_picture(words, count, &f, rgb))
+                printf("%zu %u %08x %zu %d %d %d\n", i, (unsigned)s, (unsigned)crc32_of(words, count), count, f.w, f.h, f.ch);
+        }
+    }
+}
+
 /* ---- pass 1: Scale2x with a colour tolerance (dualpass.scale2x and nearness, to the dot) ------------------------------------------- */
 static int near(uint32_t a, uint32_t b) {
     if (a == b) return 1;
@@ -303,21 +376,17 @@ static void scale2x(const uint32_t *in, int w, int h, uint32_t *out) {
         }
 }
 
-static void pass1(Pak *p, const char *work, size_t entry) {
-    uint32_t off, size;
-    int h = entry < p->count ? view_height(p, entry, &off, &size) : 0;
-    static uint8_t rgb[VW * 336 * 3];
-    size_t count = h ? unpack(p, off, size) : 0;
-    if (!count || picture(words, count, h, rgb)) die("cannot decode a view of this disc", "");
+/* One picture of the disc, w x h x 3: written as it is, and after Scale2x for the model. */
+static void write_pass1(const uint8_t *rgb, int w, int h, const char *work, size_t image) {
     char path[1200];
-    snprintf(path, sizeof path, "%s/orig/%05zu.rgb", work, entry);
+    snprintf(path, sizeof path, "%s/orig/%05zu.rgb", work, image);
     FILE *f = fopen(path, "wb");
-    if (!f || fwrite(rgb, 1, (size_t)VW * h * 3, f) != (size_t)VW * h * 3 || fclose(f)) die("cannot write", path);
-    int w2 = VW + 2 * PAD, h2 = h + 2 * PAD;
+    if (!f || fwrite(rgb, 1, (size_t)w * h * 3, f) != (size_t)w * h * 3 || fclose(f)) die("cannot write", path);
+    int w2 = w + 2 * PAD, h2 = h + 2 * PAD;
     uint32_t *pad = room((size_t)w2 * h2 * 4), *big = room((size_t)w2 * h2 * 16);
     for (int y = 0; y < h2; y++)
         for (int x = 0; x < w2; x++) {
-            const uint8_t *s = rgb + (clamp(y - PAD, 0, h - 1) * VW + clamp(x - PAD, 0, VW - 1)) * 3;
+            const uint8_t *s = rgb + (clamp(y - PAD, 0, h - 1) * w + clamp(x - PAD, 0, w - 1)) * 3;
             pad[y * w2 + x] = (uint32_t)s[0] << 16 | (uint32_t)s[1] << 8 | s[2];
         }
     scale2x(pad, w2, h2, big);
@@ -325,9 +394,30 @@ static void pass1(Pak *p, const char *work, size_t entry) {
     for (size_t i = 0; i < (size_t)w2 * h2 * 4; i++) {
         out[i * 4] = (uint8_t)(big[i] >> 16); out[i * 4 + 1] = (uint8_t)(big[i] >> 8); out[i * 4 + 2] = (uint8_t)big[i]; out[i * 4 + 3] = 255;
     }
-    snprintf(path, sizeof path, "%s/src/%05zu.png", work, entry);
+    snprintf(path, sizeof path, "%s/src/%05zu.png", work, image);
     if (!stbi_write_png(path, w2 * 2, h2 * 2, 4, out, w2 * 8)) die("cannot write", path);
     free(out); free(big); free(pad);
+}
+
+/* A view (N) or a frame of an animation (N:entry:sector). */
+static void pass1(Pak *p, const char *work, const char *what) {
+    static uint8_t rgb[VW * 336 * 3];
+    size_t image = 0, entry = 0;
+    unsigned sector = 0;
+    if (sscanf(what, "%zu:%zu:%u", &image, &entry, &sector) == 3) {
+        Frame f;
+        uint32_t off, sectors = entry < p->count ? stream_at(p, entry, &off) : 0;
+        size_t count = sectors && frame_at(p, off, sectors, sector, &f) ? unpack(p, f.off, f.size) : 0;
+        if (!count || frame_picture(words, count, &f, rgb)) die("cannot decode an animation of this disc", "");
+        write_pass1(rgb, f.w, f.h, work, image);
+    } else {
+        uint32_t off, size;
+        image = (size_t)atol(what);
+        int h = image < p->count ? view_height(p, image, &off, &size) : 0;
+        size_t count = h ? unpack(p, off, size) : 0;
+        if (!count || picture(words, count, h, rgb)) die("cannot decode a view of this disc", "");
+        write_pass1(rgb, VW, h, work, image);
+    }
 }
 
 /* ---- after pass 2 (dualpass.damaged and keep_colour, to the dot) ---------------------------------------------------------------- */
@@ -425,12 +515,16 @@ static void shrink(const uint8_t *in, int W, int H, int scale, uint8_t *out) {
 }
 
 /* 0: written. 1: the graphics card damaged the picture. */
-static int finish(const char *work, const char *dest, int scale, int quality, size_t entry) {
+static int finish(const char *work, const char *dest, int scale, int quality, const char *what) {
+    size_t entry = (size_t)atol(what);
+    const char *colon = strchr(what, ':');
+    const int width = colon ? atoi(colon + 1) : VW;
+    if (width < 16 || width > VW) die("not a picture:", what);
     char path[1200], done[1200];
     snprintf(path, sizeof path, "%s/orig/%05zu.rgb", work, entry);
     size_t n;
     uint8_t *orig = whole_file(path, &n);
-    int h = (int)(n / (VW * 3)), sw = (VW + 2 * PAD) * 2, sh = (h + 2 * PAD) * 2;
+    int h = (int)(n / ((size_t)width * 3)), sw = (width + 2 * PAD) * 2, sh = (h + 2 * PAD) * 2;
     int w1 = 0, h1 = 0, w2 = 0, h2 = 0, c = 0;
     snprintf(path, sizeof path, "%s/src/%05zu.png", work, entry);
     uint8_t *src = stbi_load(path, &w1, &h1, &c, 4);
@@ -439,17 +533,17 @@ static int finish(const char *work, const char *dest, int scale, int quality, si
     if (!src || w1 != sw || h1 != sh) die("cannot read the picture of pass 1 for", path);
     int bad = !big || w2 != sw * 2 || h2 != sh * 2 || damaged(big, w2, src, sw, sh);
     if (!bad) {
-        uint8_t *cut = room((size_t)VW * h * 48);
-        for (int y = 0; y < h * 4; y++) memcpy(cut + (size_t)y * VW * 12, big + (((size_t)y + PAD * 4) * w2 + PAD * 4) * 3, (size_t)VW * 12);
-        keep_colour(cut, orig, VW, h);
+        uint8_t *cut = room((size_t)width * h * 48);
+        for (int y = 0; y < h * 4; y++) memcpy(cut + (size_t)y * width * 12, big + (((size_t)y + PAD * 4) * w2 + PAD * 4) * 3, (size_t)width * 12);
+        keep_colour(cut, orig, width, h);
         uint8_t *out = cut;
         if (scale != 4) {
-            out = room((size_t)VW * scale * h * scale * 3);
-            shrink(cut, VW * 4, h * 4, scale, out);
+            out = room((size_t)width * scale * h * scale * 3);
+            shrink(cut, width * 4, h * 4, scale, out);
         }
         snprintf(path, sizeof path, "%s/%05zu.tmp", dest, entry);
         snprintf(done, sizeof done, "%s/%05zu.jpg", dest, entry);
-        if (!stbi_write_jpg(path, VW * scale, h * scale, 3, out, quality)) die("cannot write", path);
+        if (!stbi_write_jpg(path, width * scale, h * scale, 3, out, quality)) die("cannot write", path);
         remove(done);
         if (rename(path, done)) die("cannot write", done);
         if (out != cut) free(out);
@@ -472,19 +566,25 @@ int main(int argc, char **argv) {
         }
         return 0;
     }
+    if (argc >= 6 && !strcmp(argv[1], "anim")) {
+        Pak p;
+        pak_open(&p, argv + 2);
+        list_animations(&p);
+        return 0;
+    }
     if (argc >= 8 && !strcmp(argv[1], "pass1")) {
         Pak p;
         pak_open(&p, argv + 2);
-        for (int a = 7; a < argc; a++) pass1(&p, argv[6], (size_t)atol(argv[a]));
+        for (int a = 7; a < argc; a++) pass1(&p, argv[6], argv[a]);
         return 0;
     }
     if (argc >= 7 && !strcmp(argv[1], "finish")) {
         int scale = atoi(argv[4]), quality = atoi(argv[5]);
         if (scale < 2 || scale > 4) die("scale is 2, 3 or 4, not", argv[4]);
         for (int a = 6; a < argc; a++)
-            if (finish(argv[2], argv[3], scale, quality, (size_t)atol(argv[a]))) printf("damaged %s\n", argv[a]);
+            if (finish(argv[2], argv[3], scale, quality, argv[a])) printf("damaged %ld\n", atol(argv[a]));
         return 0;
     }
-    fprintf(stderr, "still_tool list|pass1|finish ... (see the top of still_tool.c)\n");
+    fprintf(stderr, "still_tool list|anim|pass1|finish ... (see the top of still_tool.c)\n");
     return 2;
 }
