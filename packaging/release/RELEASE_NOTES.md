@@ -19,10 +19,11 @@ larger on your computer, once. It needs OpenGL and a graphics card with Metal or
 
 **Tested** with the macOS kit on an Apple M6 Mac, by a script; no person played it:
 
-- unzipped over a 0.5.0 installation: the game rebuilt in 85 seconds; saves, settings, mods and HD views stayed; save states
+- unzipped over a 0.5.0 installation: the game rebuilt in 83 seconds; saves, settings, mods and HD views stayed; save states
   made with 0.5.0 and 0.3.0 load, and the card save; **PLAY** in the launcher starts the game at 50 pictures a second with HD Views;
 - **HD Views** right after loading a save state made with 0.6.0: 99.9 % of the view in HD, against 0.3 % before;
-- all of Stoneship and the way back to the island, then the arrival in Mechanical, Selenitic and Channelwood (English).
+- all of Stoneship and the way back to the island, then the arrival in Mechanical, Selenitic and Channelwood (English);
+- 22 minutes of that play with the computer's sound device (volume at 0): 49.98 pictures a second, no sound gap, no HD view missed.
 
 **Not tested:** play on Windows and Linux (those kits are built and checked, not played), a controller or a mouse, the other pressing
 of the disc, an update from 0.2.0, the puzzles inside Mechanical, Selenitic and Channelwood, the end of the game, the Ages in the

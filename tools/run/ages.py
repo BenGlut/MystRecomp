@@ -44,7 +44,7 @@ def click(x, y): aim(x, y); frames(10); press('CROSS')
 def hop(x, y, want, limit=90):
     """route.go without its wait for a still picture: the generator of Stoneship runs for under 7 minutes."""
     for dx, dy in ((0, 0), (0, -12), (0, 12), (-16, 0), (16, 0)):
-        before = card(); aim(x + dx, y + dy)                              # some ways are narrow: the book's page
+        before = card(); glide(x + dx, y + dy, 9, soft=True); aim(x + dx, y + dy)        # fast, then exact: some ways are narrow
         if not (dx or dy): hd()                                           # the pointer moves again once the view stands
         frames(6); press('CROSS', after=10)
         if before == want or moved(before, 8): break
@@ -71,15 +71,19 @@ def inside(x0, y0, x1, y1):
         put(1, '+'.join(keys)); frames(2 + i // 20); put(1); frames(6)
     fail(f'the pointer stays at {where()}, wanted {x0}..{x1}, {y0}..{y1}')
 
-def glide(tx, ty, limit=30):
-    """The pointer brought over with the d-pad held, not tapped. For 8 s after some moves it does not answer."""
-    end = time.time() + limit
+def glide(tx, ty, limit=30, soft=False):
+    """The pointer brought over with the d-pad held, not tapped. For 8 s after some moves it does not answer, and a d-pad held
+    since then may stay unheard: after two seconds without a move it is released and pressed again. `soft`: give up quietly."""
+    end = time.time() + limit; last = None; still = 0
     while time.time() < end:
         x, y = where(); dx, dy = tx - x, ty - y
         keys = [k for k in ('RIGHT' if dx > 8 else 'LEFT' if dx < -8 else '', 'DOWN' if dy > 8 else 'UP' if dy < -8 else '') if k]
         if not keys: put(1); frames(3); return
+        still = still + 1 if (x, y) == last else 0; last = (x, y)
+        if still >= 40: put(1); frames(6); still = 0
         put(1, '+'.join(keys)); frames(1)
-    put(1); fail(f'the pointer stays at {where()}, wanted {tx},{ty}')
+    put(1)
+    if not soft: fail(f'the pointer stays at {where()}, wanted {tx},{ty}')
 
 def quick(x, y, want):
     """A click as soon as the pointer is there, and the card it leads to: for the match and the tree, that do not wait."""
@@ -139,11 +143,16 @@ def hatch():
     click_until(216, 96, lambda: var(0xb56) == 0, 'the hatch unlocks'); animation(); shot('unlocked')
     click_until(259, 74, lambda: var(0xb4a) == 1, 'the hatch opens'); animation()
     path('(259,74)> 27714 (455,166)> 2260')
-    aim(269, 259); frames(10); put(1, 'CROSS'); wait_for(lambda: var(0xa96) >= 9500, f'the generator charges, {var(0xa96)}', 90); put(1); shot('charged')
+    crank(); shot('charged')
+
+def crank():
+    """The generator to its top (10000): the book's door wants power left at the end, and the script walks slowly."""
+    aim(269, 259); frames(10); put(1, 'CROSS'); wait_for(lambda: var(0xa96) >= 9900, f'the generator charges, {var(0xa96)}', 90); put(1); frames(10)
     say(f'generator: {var(0xa96)}')
 
 def water():
     """Down from the generator, the passages drained, the ship's stairs down to the panel under water."""
+    crank()
     path('(486,166)> 27714 (273,256)> 28050 (273,192)> 13801 (479,166)> 13829 (278,167)> 14325 ' + UP + ' ' + AGAIN)
     say(f'power left: {var(0xa96)}'); pump(273, 1); path(FROM_PUMPS)
     path('(79,189)> 7277 (272,183)> 8277 (239,203)> 8776 (48,166)> 9375 (268,166)> 32358 (270,166)> 32643 (234,162)> 32964 '

@@ -70,10 +70,16 @@
   while it plays; the engine let the block move it anyway, the voice then looped on a part of one half, the SPU interrupt never
   came again, and the next sound effect the game waits for (the panel that opens) held it for ever. A walk from the generator to
   that panel froze 2 times in 3 to 5; with the written address kept (psxrecomp `5365ff4f`), 0 in 8.
-- Update 0.5.0 to 0.6.0 (commit 219085b, the macOS kit built on a Mac mini, tried on an Apple M6 Mac, 2026-12-29): over a fresh set-up of
-  the 0.5.0 zip, whose program has none of the new code, with its saves and HD views. Generate & rebuild 85 s, no interpreted
-  warning; 2044 user files unchanged; the states made with 0.5.0 and 0.3.0 and the card save load; PLAY in the launcher 50.00
+- Update 0.5.0 to 0.6.0 (commit 5e05d3e, the macOS kit built on a Mac mini, tried on an Apple M6 Mac, 2026-12-29): over a fresh set-up of
+  the 0.5.0 zip, whose program has none of the new code, with its saves and HD views. Generate & rebuild 83 s, no interpreted
+  warning; 2044 user files unchanged; the states made with 0.5.0 and 0.3.0 and the card save load; PLAY in the launcher 50.10
   pictures a second, HD Views on; a state made after the update shows 99.9 % of the view in HD at its load (0.3 % for an older one).
+- Long run (2026-12-29, Apple M6, the 0.6.0 install above, the computer's sound device at volume 0, `tools/run/ages.py all 3`):
+  Stoneship from the arrival to the way back, then the three Ages: 22.2 minutes, 49.98 pictures a second, 0 sound gaps, 98.3 % of
+  231 looks' dots in HD at 161 views, none missed or failed, 0 untranslated calls. The same run beside other jobs had 3 sound gaps.
+- Dithering (2026-12-29): `[video] dithering` stays on its default. Four views with HD Views on (the island, the lighthouse,
+  Selenitic, Channelwood) give the same picture, on every sampled dot, in the three modes: the views are copied to the screen, not
+  drawn with the console's dithered polygons.
 - On the save and load screens the pointer can stop 8 units off the point a script asks for, outside the block: `slot()` in
   `tools/run/route.py` clicks until the box opens.
 - The four other languages (2026-12-27, engines da4b3d6a and 64014b5e, Mac mini M4, script `tools/run/languages.py`): in French, German, Spanish
