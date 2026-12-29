@@ -118,6 +118,11 @@
   about 0.3 MB more: 1.38 MB against 1.11 for the same view): measured 2026-12-28 on an Apple M6, a view is 99.9 % in HD right after its state is loaded (0.3 % before).
   A state made with 0.5.0 or older still loads, without the picture until the next view.
 
+- Since 0.7.0 the pack also holds the frames of the small animations. They are in `!SMN` streams of MYSTG.PAK (548 streams, 132
+  with pictures, 54,436 frames; all decoded 2026-12-29), one `!RMN` frame every few sectors. Streams of 200 frames or fewer are the
+  things that move inside a view (62 streams, 4,087 frames, 2,743 different ones); longer ones are films and stay as they are.
+  The pack does not say where a frame goes: the engine finds it on the screen by its own dots and lays it over the view.
+
 ## Existing work
 
 Searched 2026-12-26 (web, GitHub): no port, recompilation or decompilation of the PlayStation version. ScummVM plays only the Windows versions (another data format); nothing from it is used. `niemasd/GameDB-PSX` lists the disc's files.

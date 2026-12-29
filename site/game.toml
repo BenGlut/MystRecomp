@@ -41,8 +41,8 @@ method = "switch"
 switch = "HD Views (from your disc)"
 command = "python3 tools/assets/myst_hdviews.py \"path/to/your disc.cue\" --out build-release/mods/hd-views --tool build-release/myst-still-tool"
 ai_pass = true
-time = "about 40 minutes on a MacBook (M1)"
-size = "about 600 MB"
+time = "about 40 minutes on a MacBook (M1) for the views, a few minutes more for the small animations"
+size = "about 700 MB"
 needs = ["OpenGL", "a graphics card with Vulkan or Metal"]
 
 [[adds]]
@@ -62,7 +62,11 @@ area = "Stoneship"
 state = "A script solved all of the Age's puzzles and came back to the island (English, macOS kit, Apple M6, HD Views on); it also saved there and loaded that save after a restart"
 
 [[status]]
-area = "Mechanical, Selenitic and Channelwood"
+area = "Channelwood"
+state = "A script solved what the island asks before this Age, then the Age's water and lift puzzle, and came back to the island by its book (English, macOS kit, Apple M6, HD Views on)"
+
+[[status]]
+area = "Mechanical and Selenitic"
 state = "A script solved what the island asks before each of these Ages and arrived in it (English, macOS kit, Apple M6). Their own puzzles are not tried"
 
 [[status]]
@@ -87,10 +91,10 @@ text = "Only a script has played it: no person has played it yet."
 text = "The books and the Ages beyond the island were not tried in French, German, Spanish or Italian."
 
 [[known_issues]]
-text = "Of the Ages beyond the island, a script has finished Stoneship and only arrived in Mechanical, Selenitic and Channelwood (English); the end of the game has not been reached."
+text = "Of the Ages beyond the island, a script has finished Stoneship and Channelwood and only arrived in Mechanical and Selenitic (English); the end of the game has not been reached."
 
 [[known_issues]]
-text = "HD Views: moving pictures (animations, films) keep their original definition, and conifers can look painted and book spines a little wavy."
+text = "HD Views: films and the longer animations keep their original definition, and conifers can look painted and book spines a little wavy."
 
 [[known_issues]]
 text = "HD Views: after loading a save state made with 0.5.0 or older, the view keeps its original definition until you move."

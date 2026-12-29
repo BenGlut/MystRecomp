@@ -81,7 +81,7 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. By a second script, from a new start: the three pillar symbols that raise the ship, the book in its cabin, then 27 views of Stoneship, the first Age beyond the island, with a save there and its reload. By a third: all of Stoneship's puzzles and the way back to the island, then the island's puzzles that lead to Mechanical, Selenitic and Channelwood, up to the arrival in each (their own puzzles are not tried). All in English. In French, German, Spanish and Italian: the note, the options book, a save and its reload. All driven by a script on macOS. The rest of the game is not played |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | From the first menu (English) to the island: the linking book, the dock and its switch, the stairs, the path to the library, Atrus's note, inside the library a journal opened and two pages turned, a save and its reload after a restart, the opening film to its end. By a second script, from a new start: the three pillar symbols that raise the ship, the book in its cabin, then 27 views of Stoneship, the first Age beyond the island, with a save there and its reload. By a third: all of Stoneship's puzzles and the way back to the island, then the island's puzzles that lead to Mechanical, Selenitic and Channelwood, up to the arrival in each, and in Channelwood its water and lift puzzle and the way back to the island (the puzzles of Mechanical and Selenitic are not tried). All in English. In French, German, Spanish and Italian: the note, the options book, a save and its reload. All driven by a script on macOS. The rest of the game is not played |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The original speed of the European disc, about 50 pictures a second, in six kinds of scenes with HD Views on and off, without a sound gap (Mac mini M4). With HD Views on, 30 minutes of scripted play without one |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Memory** | Up to 0.3 GB while you play with HD Views on, 0.2 GB without, in those scenes (Mac mini M4); building the game takes up to 0.7 GB (MacBook M1) |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | The opening film's sound matches the disc's own track, at the low level the game asks the console for. Nobody has listened to the game against a console |
@@ -164,21 +164,22 @@ found. Click **Generate & rebuild…** again: it compiles the whole game again, 
 
 ## HD views
 
-The kit can redraw every full view of the disc four times larger, on your computer, from your own disc. No artwork is
-included. It is off until you ask for it.
+The kit can redraw every full view of the disc and its small animations four times larger, on your computer, from your own
+disc. No artwork is included. It is off until you ask for it.
 
 1. In the launcher, open **Mods** and turn on **HD Views (from your disc)**.
 2. Press **▶ PLAY**. A progress bar shows the views being made, once; the game starts when they are ready. If you stop it,
    the next start goes on where it was.
 
 It needs OpenGL and a graphics card with Metal or Vulkan. The AI program it uses, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN),
-is downloaded once (about 50 MB). Making the 2016 views took about 38 minutes on a MacBook (M1) and about 14 on an M6, and 0.6 GB of disk.
+is downloaded once (about 50 MB). Making the 2016 views took about 38 minutes on a MacBook (M1) and about 14 on an M6; the 2,743
+pictures of the small animations add a little over 2 minutes on an M6 (not timed on an M1). Together they take 0.7 GB of disk.
 Turn the switch off to see the original views again.
 
 What it does not do:
 
-- **Moving pictures keep their original definition**: the animations and the films. Where an animation plays over a view, its
-  rectangle looks softer than the view around it.
+- **Films and the longer animations keep their original definition** (more than 200 pictures, some of the windows in the books
+  among them). Where one plays over a view, its rectangle looks softer than the view around it.
 - **A save state made with 0.5.0 or older** does not hold the picture: after loading one, the view keeps its original definition
   until you move.
 - The AI does not know the artwork: conifers can look painted, and the spines of books a little wavy.
