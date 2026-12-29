@@ -77,6 +77,13 @@
 - Long run (2026-12-29, Apple M6, the 0.6.0 install above, the computer's sound device at volume 0, `tools/run/ages.py all 3`):
   Stoneship from the arrival to the way back, then the three Ages: 22.2 minutes, 49.98 pictures a second, 0 sound gaps, 98.3 % of
   231 looks' dots in HD at 161 views, none missed or failed, 0 untranslated calls. The same run beside other jobs had 3 sound gaps.
+- Update 0.6.0 to 0.7.0 (commit 9eddc9ff, the macOS kit built on a Mac, tried on an Apple M6 Mac, 2026-12-29): over the 0.6.0
+  install. Generate & rebuild, with the 2,743 animation pictures made after it, 215 s (the pictures alone 2 min 20 s, 85 MB), no
+  interpreted warning; saves, settings, mods and the 2016 views unchanged (2041 files); PLAY 50.00 pictures a second.
+- Long run (2026-12-29, Apple M6, that install, a new player's settings, sound device at volume 0, `tools/run/ages.py all` from
+  the boot): 39.6 minutes, 49.99 pictures a second, 0 sound gaps, 0 untranslated calls, 98.5 % of 355 looks' dots in HD at 261
+  views, none missed; 308 animation frames decoded by the game, 681 HD pictures loaded, none failed. Animations seen in HD on
+  Channelwood's lift window and on the book back to Myst, each compared with the disc's own frame.
 - Dithering (2026-12-29): `[video] dithering` stays on its default. Four views with HD Views on (the island, the lighthouse,
   Selenitic, Channelwood) give the same picture, on every sampled dot, in the three modes: the views are copied to the screen, not
   drawn with the console's dithered polygons.

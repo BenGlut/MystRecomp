@@ -135,6 +135,6 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 20: (BIOS A0:2B, at 0x80037F48). The Sony BIOS refuses a NULL address; OpenBIOS filled from address 0 and wiped the exception vector.
   - 26: - The card on screen is the number at 0x80070618: 9000 language menu, 9002 the Myst linking book, 8336 first view of the dock,
   - 28: - The pointer is at 0x80070C34 (x) and 0x80070C36 (y), in the game's 544x332 view; the picture shown is 640x480.
-  - 104: by column. The game's own unpacker (function 0x8003F21C of SLES_002.18, its table built by 0x8003EF40) is not the textbook one: it
+  - 111: by column. The game's own unpacker (function 0x8003F21C of SLES_002.18, its table built by 0x8003EF40) is not the textbook one: it
 - `tools/assets/still_tool.c`
   - 6: * interpreter runs two functions of SLES_002.18: the one that builds its table (0x8003EF40) and the unpacker (0x8003F21C). The picture
