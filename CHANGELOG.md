@@ -2,6 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.7.0 - newer common engine, Channelwood finished by script
+
+- **Updating:** click **Generate & rebuild** again; it compiles the whole game again. Saves, settings, mods and HD views stay.
+- Framework: `c0a9650d` of the branch shared with the other ports, plus the drawing of HD views, the picture kept in a save
+  state and the sound repair (`a3da207b`).
+- A script solved Channelwood's water and came back to the island through its linking book.
+
 ## 0.6.0 - no more freeze under the ship in Stoneship, HD at once after a loaded state
 
 - **Updating:** click **Generate & rebuild** again; it compiles the whole game again. Saves, settings, mods and HD views stay.
