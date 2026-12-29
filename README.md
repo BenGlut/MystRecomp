@@ -89,7 +89,8 @@
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The five languages of the disc are in the first menu, and each was tried: Atrus's note, the options book, a save and its reload. Longer play was in English |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
-This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
+This is an **early version**. A script played it on macOS (Apple Silicon), and the first steps on the island on
+a Windows 11 PC (Core i5-6500, Intel HD Graphics 530; speed and sound were not measured there); no person has played it yet, and a real controller
 and a mouse are not tested. Tell us how far you get: open an issue with your system and the place in the game.
 
 ## Play in four steps
