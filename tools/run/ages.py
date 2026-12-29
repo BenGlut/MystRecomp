@@ -257,6 +257,81 @@ def selenitic_sliders():
     put(1); wait_for(lambda: var(0x13ce) == 1, 'the five tones', 90); frames(100); shot('book')
     click(266, 87); wait_for(lambda: card() == 45136, 'the link to Selenitic', 180); arrived('Selenitic')
 
+# Channelwood's water, from the arrival to the linking book back to Myst. The shorter ways are taken when the game's own
+# setting (va82, its animated walks) is off, so both sets are here.
+CHW = [{'tank1': '(479,166)> 28810 (278,201)> 28195 (312,205)> 27804 (247,192)> 27330 (212,176)> 26717 (281,198)> 2465',
+        'tank2': '(330,187)> 20241 (264,186)> 19870', 'tank2b': '(226,201)> 19212 (290,202)> 18775 (323,221)> 18197 (270,201)> 17667',
+        'tank3': '(330,185)> 13949 (242,188)> 13553 (227,198)> 13049 (266,175)> 12417 (299,168)> 11997 (265,166)> 11327 (305,181)> 9075 (273,174)> 9420 (293,166)> 9721 (270,171)> 9781 (265,174)> 10036 (318,166)> 10298 (290,166)> 10669 (235,166)> 10780 (261,182)> 21064 (369,301)> 6746',
+        'v4': '(272,126)> 21064 (490,166)> 4459 (273,177)> 6971 (276,188)> 7283 (266,188)> 7663 (260,184)> 7761 (263,191)> 8059 (337,187)> 8323 (282,156)> 8635 (260,183)> 8881 (226,177)> 11029 (256,166)> 11657 (248,181)> 12062 (289,180)> 12547 (311,189)> 13268 (264,196)> 13703 (182,195)> 17626 (256,189)> 17973 (227,204)> 18638 (278,184)> 19143 (366,199)> 19459 (265,192)> 20137 (177,202)> 2153 (262,198)> 26492',
+        'bridge': '(181,184)> 29021 (276,186)> 29603 (360,187)> 30164 (269,195)> 30631 (305,196)> 31118 (265,201)> 31551',
+        'lever2': '(364,210)> 36725 (286,194)> 37272 (284,186)> 37667 (292,202)> 38264 (255,190)> 38861 (305,199)> 39330 (256,197)> 39809 (223,202)> 40222 (257,198)> 40846 (479,166)> 42420 (255,191)> 42940 (271,197)> 43268 (256,200)> 43979',
+        'v3': '(486,166)> 44229 (242,202)> 43713 (217,193)> 43125 (278,194)> 42690 (56,166)> 41077 (283,187)> 40631 (321,203)> 40121 (263,189)> 39528 (224,198)> 39075 (259,198)> 38457 (220,212)> 38065 (269,197)> 37442 (277,201)> 37065 (251,204)> 31961 (250,175)> 31432 (214,205)> 30934 (271,197)> 30460 (183,196)> 29713 (274,209)> 29197 (345,197)> 26717 (281,198)> 2465 (48,166)> 20680 (283,189)> 21498 (172,202)> 23887 (64,166)> 24265',
+        'v2': '(327,197)> 21506 (253,190)> 20934 (494,166)> 2153 (52,166)> 2465',
+        'lift': '(493,166)> 2153 (262,198)> 26492 (181,184)> 29021 (276,186)> 29603 (360,187)> 30164 (269,195)> 30631 (305,196)> 31118 (265,201)> 31551 (364,210)> 36725 (286,194)> 37272 (284,186)> 37667 (292,202)> 38264 (255,190)> 38861 (305,199)> 39330 (256,197)> 39809 (223,202)> 40222 (257,198)> 40846 (246,206)> 41960 (272,194)> 41466'},
+       {'tank1': '(479,166)> 28810 (386,177)> 27330 (137,190)> 2465', 'tank2': '(421,189)> 19870', 'tank2b': '(193,168)> 17667',
+        'tank3': '(337,73)> 9721 (301,87)> 10298 (176,32)> 10780 (261,182)> 21064 (369,301)> 6746',
+        'v4': '(272,126)> 21064 (490,166)> 4459 (287,208)> 7283 (191,208)> 8323 (282,156)> 8635 (260,183)> 8881 (111,124)> 13703 (182,195)> 17626 (166,174)> 19143 (398,193)> 20137 (116,194)> 26492',
+        'bridge': '(227,150)> 31551',
+        'lever2': '(518,166)> 38264 (307,138)> 40222 (257,198)> 40846 (479,166)> 42420 (348,179)> 43979',
+        'v3': '(486,166)> 44229 (191,147)> 41960 (481,166)> 42194 (448,151)> 38457 (125,174)> 37065 (251,204)> 31961 (87,159)> 29713 (274,209)> 29197 (422,194)> 2465 (48,166)> 20680 (201,164)> 23887 (64,166)> 24265',
+        'v2': '(419,192)> 20934 (494,166)> 2153 (52,166)> 2465',
+        'lift': '(493,166)> 2153 (262,198)> 26492 (227,150)> 31551 (518,166)> 38264 (307,138)> 40222 (181,153)> 41466'}]
+
+def switch(k): return var(0x15aa + 4 * k)
+
+def pull(x, y, to, ok, what):
+    """A handle of Channelwood: CROSS held on it, the pointer drawn towards `to`, until ok()."""
+    aim(x, y); frames(10); put(1, 'CROSS'); frames(20); end = time.time() + 60
+    while not ok():
+        if time.time() > end: put(1); fail(f'{what}: card {card()}, pointer {where()}')
+        held(*to)
+    put(1); frames(20)
+
+def valve(k, x, y, want):
+    """Valve k, seen at x,y on this card, turned on (want) or off; the close-up is left by a click beside the wheel."""
+    here = card(); click(x, y); wait_for(lambda: card() in (86839, 87418, 87249), f'valve {k}', 30); frames(40)
+    close = card()
+    if bool(switch(k)) != want:
+        (sx, sy), end = {86839: ((273, 179), 318 if want else 232), 87418: ((259, 169), 205 if want else 306),
+                         87249: ((279, 176), 238 if want else 326)}[close]
+        aim(sx, sy); frames(10); put(1, 'CROSS'); frames(20)
+        for _ in range(40):
+            if abs(where()[0] - end) <= 8: break
+            held(end, sy)
+        frames(10); put(1); frames(30)
+        wait_for(lambda: bool(switch(k)) == want, f'valve {k} turns, {switch(k)}', 20)
+    say(f'valve {k}: {switch(k)}'); shot(f'valve{k}-{int(want)}')
+    click(40, 40); wait_for(lambda: card() == here, f'back from valve {k}', 30); frames(10)
+
+def water_to_the_bridge(way):
+    say(f'water: walks {var(0xa82)}, tank {var(0x1536)}, valves {[switch(k) for k in range(6)]}')
+    path(way['tank1']); valve(2, 288, 288, True)
+    path(way['tank2']); valve(1, 286, 277, False); path(way['tank2b']); valve(0, 287, 285, True)
+    path(way['tank3'])
+    if not var(0x1536): click_until(270, 174, lambda: var(0x1536) == 1, 'the tank\'s tap')
+    animation(); say('the tank is open'); shot('tank')
+    path(way['v4']); valve(4, 241, 284, True)
+    path(way['bridge']); state('save', 2)
+
+def channelwood_water(resume=False):
+    way = CHW[1 if var(0xa82) else 0]
+    if not resume: water_to_the_bridge(way)
+    pull(216, 222, (216, 300), lambda: var(0x1566) == 1, 'the bridge\'s handle'); animation(); say('the bridge is out'); shot('bridge')
+    path(way['lever2']); click_until(305, 272, lambda: var(0x1582) == 1, 'the second handle'); animation(); shot('handle2')
+    path(way['v3']); valve(3, 296, 295, True)
+    path(way['v2']); valve(2, 288, 288, False)
+    path(way['lift'])
+    click_until(271, 173, lambda: var(0x155e) == 1, 'the lift\'s door'); animation()
+    click(333, 182) if var(0x155e) != 1 else click(271, 173)
+    wait_for(lambda: card() == 44320, 'into the lift', 60); animation(); shot('lift')
+    click_until(185, 177, lambda: card() == 85464, 'the lift\'s door shuts'); animation()
+    pull(426, 222, (426, 310), lambda: var(0x1612) == 1, 'the lift\'s handle'); wait_for(lambda: card() == 85642, 'the lift goes up', 120)
+    animation(); say('up in the lift'); shot('lift-up')
+    click_until(268, 181, lambda: card() == 101798, 'out of the lift'); animation()
+    hop(312, 179, 86090); hop(265, 253, 100694); hop(273, 168, 100894); hd(); shot('book-back')
+    click_until(376, 117, lambda: card() == 44018, 'the book back to Myst');     # its window, not the page around it
+    frames(300); settle(); hd(); say(f'back on Myst: card {card()}'); shot('back')
+
 def channelwood():
     """The safe (724), the match and the boiler, the tree raised and let down, the lift inside it."""
     path(LIBRARY + ' (48,166)> 17084 (146,230)> 17825 (256,184)> 21343 (194,203)x2> 36854 (507,166)> 37341 (443,174)> 37618')
@@ -273,7 +348,7 @@ def channelwood_tree():
     click_until(246, 244, lambda: var(0x912, 1) == 1, 'the box of matches'); animation()
     click_until(271, 247, lambda: var(0x7f0) == 1, 'a match'); frames(30)
     aim(226, 245); wait_for(lambda: var(0x7f0) == 2, 'the match lit')
-    quick(38, 166, 36854); quick(269, 183, 36943); glide(206, 309); wait_for(lambda: var(0x958) == 1, f'the pilot light, match {var(0x7f0)}'); shot('pilot')
+    quick(38, 166, 36854); quick(269, 183, 36943); glide(206, 309); aim(206, 309); wait_for(lambda: var(0x958) == 1, f'the pilot light, match {var(0x7f0)}'); shot('pilot')
     press_until(520, 175, lambda: var(0x908) >= 25, 'the gas', 90); wait_for(lambda: var(0x95c) >= 1200, f'the tree rises', 90); say(f'tree: {var(0x95c)}')
     press_until(468, 175, lambda: var(0x93c) == 0, 'the gas shut', 90); wait_for(lambda: var(0x960, 1) == 1, 'the tree sinks')
     for x, y, want in ((82, 166, 37341), (272, 198, 21170), (46, 166, 19652), (481, 179, 31619), (217, 192, 31932), (263, 208, 32178)):
@@ -285,6 +360,7 @@ def channelwood_tree():
     say(f'in the lift, tree {var(0x95c)}'); frames(30); wait_for(lambda: var(0x95c) < 100, 'the tree down', 90)
     path('(281,166)> 45222 (274,198)> 45561 (280,214)> 77210 (273,167)> 77588')
     path('(375,123)> 28497', 180); arrived('Channelwood')
+    state('save', 1); channelwood_water()
 
 STONE = [chest, hatch, water, compass, book]                       # state slot 3 is written before chest, 4 before hatch, ...
 AGES = dict(mech=(mechanical, mechanical_weights, 9), selen=(selenitic, selenitic_sliders, 10),   # walk, puzzle, the state
@@ -318,9 +394,11 @@ def other(what, again=False):
 
 def main():
     what = sys.argv[1]; first = (int(sys.argv[2]) if sys.argv[2].isdigit() else 1) if len(sys.argv) > 2 else 0
-    if what not in ('all', 'stone', *AGES): fail(f'all, stone, {", ".join(AGES)}, not {what}')
+    if what not in ('all', 'stone', 'water', *AGES): fail(f'all, stone, water, {", ".join(AGES)}, not {what}')
     start(); GAPS[0] = underruns(); t0 = time.time(); f0 = frame()
     if what in ('all', 'stone'): stoneship(first)
+    if what == 'water':                     # from Channelwood's arrival (state 1), or `water 2` from its bridge (state 2)
+        state('load', 2 if first == 2 else 1); channelwood_water(first == 2)
     for a in AGES:
         if what in ('all', a): other(a, first and what == a)
     r = call('still_hd')
