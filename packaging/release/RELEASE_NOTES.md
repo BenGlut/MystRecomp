@@ -6,6 +6,8 @@ saves, settings, mods and HD views stay.
 
 New in 0.6.0:
 
+- **Repaired: a freeze in Stoneship.** Under the ship, the ambient sound could get stuck on a short loop, and the game then stood
+  still for ever on the next sound it waited for. 0.1.0 to 0.5.0 have it.
 - **HD Views** are there as soon as a save state is loaded. A state made with 0.5.0 or older still loads; its view turns HD when
   you move.
 - A script now finishes **Stoneship**, the first Age beyond the island, and reaches **Mechanical**, **Selenitic** and

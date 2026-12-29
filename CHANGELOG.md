@@ -2,15 +2,17 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.6.0 - HD at once after a loaded state, Stoneship finished by a script
+## 0.6.0 - no more freeze under the ship in Stoneship, HD at once after a loaded state
 
 - **Updating:** click **Generate & rebuild** again; it compiles the whole game again. Saves, settings, mods and HD views stay.
+- Repaired: the game could freeze under the ship in Stoneship. The ambient sound got stuck on a short loop, and the next sound
+  the game had to wait for never came. Every earlier version had it.
 - HD Views: a view is in HD as soon as its save state is loaded. Before, it kept the disc's definition until you moved. A state
   made with 0.6.0 holds the picture; an older state still loads, without it.
 - A script solved all of Stoneship and came back to the island, then solved what the island asks before each of three other Ages
   (Mechanical, Selenitic, Channelwood) and arrived in each. Their own puzzles are not tried.
-- Framework: `042dc5e4` of the branch shared with the other ports, plus the drawing of HD views and the picture kept in a save
-  state (`f3a40fbe`).
+- Framework: `042dc5e4` of the branch shared with the other ports, plus the drawing of HD views, the picture kept in a save
+  state and the sound repair (`5365ff4f`).
 
 ## 0.5.0 - newer common engine
 

@@ -65,6 +65,11 @@
 - `tools/run/ages.py all` (`tools/run/edoc.py` reads the clicks from the game's own scripts) plays Stoneship to its end, then
   the island's puzzles up to the first view of Mechanical, Selenitic and Channelwood. Two waits matter: Stoneship's generator
   runs for under 7 minutes, and in Channelwood the match burns 30 s and the tree sinks while the pointer moves.
+- A freeze in Stoneship (2026-12-29, Apple M6). The ambient sound under the ship is streamed into two halves of the SPU's
+  memory, and one of its sectors (disc sector 160941) holds a stray Loop Start block. The game writes the voice's repeat address
+  while it plays; the engine let the block move it anyway, the voice then looped on a part of one half, the SPU interrupt never
+  came again, and the next sound effect the game waits for (the panel that opens) held it for ever. A walk from the generator to
+  that panel froze 2 times in 3 to 5; with the written address kept (psxrecomp `5365ff4f`), 0 in 8.
 - Update 0.5.0 to 0.6.0 (commit 219085b, the macOS kit built on a Mac mini, tried on an Apple M6 Mac, 2026-12-29): over a fresh set-up of
   the 0.5.0 zip, whose program has none of the new code, with its saves and HD views. Generate & rebuild 85 s, no interpreted
   warning; 2044 user files unchanged; the states made with 0.5.0 and 0.3.0 and the card save load; PLAY in the launcher 50.00

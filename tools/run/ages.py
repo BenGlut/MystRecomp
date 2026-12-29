@@ -44,11 +44,15 @@ def click(x, y): aim(x, y); frames(10); press('CROSS')
 def hop(x, y, want, limit=90):
     """route.go without its wait for a still picture: the generator of Stoneship runs for under 7 minutes."""
     for dx, dy in ((0, 0), (0, -12), (0, 12), (-16, 0), (16, 0)):
-        before = card()
-        if not (dx or dy): point(x, y); hd()                              # the pointer moves again once the view stands
-        click(x + dx, y + dy)
+        before = card(); aim(x + dx, y + dy)                              # some ways are narrow: the book's page
+        if not (dx or dy): hd()                                           # the pointer moves again once the view stands
+        frames(6); press('CROSS', after=10)
         if before == want or moved(before, 8): break
-    wait_for(lambda: card() == want, f'card {want}', limit); frames(30); say(f'card {want}')
+    wait_for(lambda: card() == want, f'card {want}, power {var(0xa96)}', limit); frames(10); say(f'card {want} stream {stream()}')
+
+def stream():
+    """The game's ambient sound stream: its callbacks and the flag a sound effect waits on; the SPU's interrupt."""
+    s = call('spu_status'); return u32(0x80070CC8), u32(0x80070CD4), s.get('irq_flag'), s.get('irq_addr'), s.get('ctrl')
 
 def path(steps_, limit=90):
     """'(x,y)> card' one after the other; '(x,y)x2> card' is a door: a click to open it, another to pass."""
@@ -85,13 +89,31 @@ def arrived(name):
     """The first view of an Age, once it stands."""
     frames(500); settle(); hd(); say(f'{name}: card {card()}, {100 * HD[-1][1]:.1f}% of the view in HD' if HD else f'{name}: card {card()}'); shot(name.lower())
 
+def click_until(x, y, ok, what):
+    """A click that the game did not take is made again: one in a long walk was lost."""
+    for i in range(4):
+        click(x, y); end = time.time() + 8
+        while time.time() < end:
+            if ok(): return
+            frames(5)
+        say(f'{what}: click {i + 1} not taken, pointer {where()}, power {var(0xa96)}, busy {var(0x13ce)}')
+    stuck(what); fail(f'{what}: card {card()}, pointer {where()}')
+
+def stuck(what):
+    """What the game is doing when it takes no click: is its script running, what the drive does, then a state to look at."""
+    for i in range(3):
+        print('stuck:', card(), var(0xa96), var(0x13ce), var(0xb86), var(0x13d2), 'stream', stream(), call('spu_status'), flush=True)
+        print('stuck voices:', call('spu_voices'), flush=True)
+        frames(600)
+    say(f'{what}: after half a minute more: card {card()}, power {var(0xa96)}, vb86 {var(0xb86)}')
+
 def animation(limit=60):
     frames(25); wait_for(lambda: var(0x13ce) == 0, 'an animation', limit); frames(25)
 
 def pump(x, want):
     """A button of the pumps under the umbrella."""
     wait_for(lambda: not (var(0xace) or var(0xad2) or var(0xad6)), 'the pumps')
-    click(x, 158); wait_for(lambda: var(0xabe) == want, f'pump {want}', 20); say(f'pumps: {want}'); shot(f'pump{want}')
+    click_until(x, 158, lambda: var(0xabe) == want, f'pump {want}'); say(f'pumps: {want}'); shot(f'pump{want}')
     wait_for(lambda: not (var(0xace) or var(0xad2) or var(0xad6)), 'the pumps')
 
 TO_PUMPS = '(52,166)> 4785 (222,201)> 11348 (260,192)> 11707 (270,208)> 11823 (268,192)> 12033'
@@ -108,16 +130,16 @@ def chest():
     click(129, 296); wait_for(lambda: var(0xaf2) == 0, 'the valve shuts'); animation()
     path('(272,166)> 24357 (417,156)> 25223 (289,166)> 25863 (262,166)> 26476 (329,196)> 26625 (299,166)> 14325 ' + UP + ' ' + AGAIN)
     pump(219, 0); path(FROM_PUMPS); path(DOWN)
-    click(320, 277); wait_for(lambda: var(0xb06, 4) == 1, 'the chest opens'); animation(); shot('chest-open')
-    click(254, 223); wait_for(lambda: var(0xafe) == 1, 'the key'); frames(50); say('the key is in the hand'); shot('key')
+    click_until(320, 277, lambda: var(0xb06, 4) == 1, 'the chest opens'); animation(); shot('chest-open')
+    click_until(254, 223, lambda: var(0xafe) == 1, 'the key'); frames(50); say('the key is in the hand'); shot('key')
 
 def hatch():
     """The hatch at the top of the lighthouse unlocked, then the generator cranked."""
     path('(466,108)> 13801', 120)
-    click(216, 96); wait_for(lambda: var(0xb56) == 0, 'the hatch unlocks'); animation(); shot('unlocked')
-    click(259, 74); wait_for(lambda: var(0xb4a) == 1, 'the hatch opens'); animation()
+    click_until(216, 96, lambda: var(0xb56) == 0, 'the hatch unlocks'); animation(); shot('unlocked')
+    click_until(259, 74, lambda: var(0xb4a) == 1, 'the hatch opens'); animation()
     path('(259,74)> 27714 (455,166)> 2260')
-    aim(269, 259); frames(10); put(1, 'CROSS'); wait_for(lambda: var(0xa96) >= 10000, 'the generator charges', 90); put(1); shot('charged')
+    aim(269, 259); frames(10); put(1, 'CROSS'); wait_for(lambda: var(0xa96) >= 9500, f'the generator charges, {var(0xa96)}', 90); put(1); shot('charged')
     say(f'generator: {var(0xa96)}')
 
 def water():
@@ -126,7 +148,7 @@ def water():
     say(f'power left: {var(0xa96)}'); pump(273, 1); path(FROM_PUMPS)
     path('(79,189)> 7277 (272,183)> 8277 (239,203)> 8776 (48,166)> 9375 (268,166)> 32358 (270,166)> 32643 (234,162)> 32964 '
          '(274,174)> 33179 (268,198)> 33288 (273,178)> 33592')
-    click(358, 223); wait_for(lambda: var(0xb86) == 1, 'the panel opens', 30); animation(); shot('panel')
+    click_until(358, 223, lambda: var(0xb86) == 1, 'the panel opens'); animation(); shot('panel')
     path('(358,223)> 44083 (270,158)> 41982 (273,191)> 42238 (272,193)> 42296 (270,180)> 42593 (278,291)> 40420')
 
 def compass():
@@ -144,7 +166,7 @@ def book():
     pump(219, 0); path(FROM_PUMPS)
     path('(484,166)> 5066 (269,267)> 16772 (267,200)> 16949 (268,214)> 17160 (273,202)> 17526 (240,142)> 18133 (267,222)> 18382 '
          '(264,207)> 18589 (247,208)> 18724 (277,189)> 19153 (273,209)> 19700 (279,300)> 15664')
-    click(281, 183); wait_for(lambda: var(0xb92) == 1, 'the table turns'); animation(); shot('table')
+    click_until(281, 183, lambda: var(0xb92) == 1, 'the table turns'); animation(); shot('table')
     path('(275,138)> 15666 (270,166)> 15667')
     path('(378,119)> 44018', 180)
     say('back on Myst'); shot('myst')
@@ -173,7 +195,7 @@ def mechanical():
     for x, y, n in ((210, 205, 8), (300, 208, 2)):
         for _ in range(n): click(x, y); animation()
     say(f'clock: {var(0x8ff)} {var(0x8fb)}'); shot('clock')
-    click(346, 253); wait_for(lambda: var(0x907, 1) == 1, 'the bridge'); frames(900); shot('bridge')               # v13ce stays set on this card after the bridge's video
+    click_until(346, 253, lambda: var(0x907, 1) == 1, 'the bridge'); frames(900); shot('bridge')               # v13ce stays set on this card after the bridge's video
     path('(272,166)> 21716 (302,134)> 57311 (255,166)> 60085 (320,210)x2> 70105')
 
 def mechanical_weights():
@@ -239,8 +261,8 @@ def channelwood_tree():
         if time.time() > end: fail(f'the safe: card {card()}')
         held(203, 260)
     put(1); frames(100); animation()
-    click(246, 244); wait_for(lambda: var(0x912, 1) == 1, 'the box of matches'); animation()
-    click(271, 247); wait_for(lambda: var(0x7f0) == 1, 'a match'); frames(30)
+    click_until(246, 244, lambda: var(0x912, 1) == 1, 'the box of matches'); animation()
+    click_until(271, 247, lambda: var(0x7f0) == 1, 'a match'); frames(30)
     aim(226, 245); wait_for(lambda: var(0x7f0) == 2, 'the match lit')
     quick(38, 166, 36854); quick(269, 183, 36943); glide(206, 309); wait_for(lambda: var(0x958) == 1, f'the pilot light, match {var(0x7f0)}'); shot('pilot')
     press_until(520, 175, lambda: var(0x908) >= 25, 'the gas', 90); wait_for(lambda: var(0x95c) >= 1200, f'the tree rises', 90); say(f'tree: {var(0x95c)}')

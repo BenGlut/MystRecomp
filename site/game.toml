@@ -78,6 +78,9 @@ area = "The rest of the game, mouse, real controller, play on Windows and Linux"
 state = "Not tested yet"
 
 [[known_issues]]
+text = "Versions 0.1.0 to 0.5.0 could freeze under the ship in Stoneship; repaired in 0.6.0."
+
+[[known_issues]]
 text = "Only a script has played it: no person has played it yet."
 
 [[known_issues]]
