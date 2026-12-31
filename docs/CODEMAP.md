@@ -28,6 +28,9 @@ Version 0.7.0. psxrecomp 6c056c21a9; recomp-ui c40e9d59d1
 - `kit-smoke-windows.yml`: Smoke test of a Windows kit (published, or from a Setup kit run) on a clean Windows runner, without a disc.
 - `setup-kit.yml`: Self-compile kits (setup host, no game code) for Linux, Windows and macOS.
 
+## docs/functions
+- `README.md`: Functions of the game
+
 ## mods/plugins
 - `myst_hd_views.cpp`: HD Views (from your disc): before the game starts, make the HD views with tools/assets/myst_hdviews.py from the disc the player selected, then point ...
 
